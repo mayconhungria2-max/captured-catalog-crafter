@@ -1,0 +1,122 @@
+{
+  "source": "https://github.com/mayconhungria2-max/mr-guarda-chuva-market",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "TanStack Start / React 19 / Tailwind v4",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "catalog",
+      "source": "src/lib/catalog.ts: catálogo estático, preços BRL e variações",
+      "outcome": "migrate",
+      "status": "verified_with_pending_prices",
+      "next_action": "Owner must clarify approval of nominal EUR prices; all 20 currently null"
+    },
+    {
+      "capability": "schema",
+      "source": "Sem banco de dados encontrado no código",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "records",
+      "source": "Catálogo estático completo no repositório; sem pedidos exportados",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "No database/identity migration detected in source. Existing external orders/customer exports need owner confirmation if applicable."
+    },
+    {
+      "capability": "auth",
+      "source": "Página conta envia atendimento via WhatsApp, sem autenticação",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "authorization",
+      "source": "Nenhuma regra privada/role encontrada",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "assets",
+      "source": "public/images e ponteiros de imagens originais",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "payments",
+      "source": "Link Wiven para Princesa Rosa; checkout geral via WhatsApp BRL",
+      "outcome": "preserve_pending_eur",
+      "status": "blocked",
+      "next_action": "Stripe avaliado: EUR documentado em https://docs.stripe.com/currencies; sem integração ativa, aguardar preços/logística e conta do proprietário"
+    },
+    {
+      "capability": "orders",
+      "source": "Pedido resumido via WhatsApp; sem registro persistente/webhooks",
+      "outcome": "migrate",
+      "status": "blocked",
+      "next_action": "Definir provedor EUR e armazenamento de pedidos após aprovação"
+    },
+    {
+      "capability": "recommendations",
+      "source": "Lovable AI Gateway openai/gpt-6-astra",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "external_providers",
+      "source": "WhatsApp, Instagram, Google Fonts; ViaCEP Brasil; câmbio estimado",
+      "outcome": "adapt",
+      "status": "preview_verified",
+      "next_action": "Owner confirmation of logistics and original social/customer content"
+    },
+    {
+      "capability": "public_endpoints",
+      "source": "Somente server functions geo e recomendação; sem callbacks/webhooks/cron encontrados",
+      "outcome": "adapt",
+      "status": "verified",
+      "next_action": "Server purchase gate tested; no payment integration implemented"
+    },
+    {
+      "capability": "secrets",
+      "source": "Nenhuma credencial no repositório; AI SDK usa ambiente",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "Stripe not connected or implemented; no credential requested during evaluation"
+    },
+    {
+      "capability": "cutover",
+      "source": "Versão independente; original intocado",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Não publicar checkout até aprovação de preços, logística e provedor"
+    },
+    {
+      "capability": "verification",
+      "source": "Testes de páginas, imagens, filtros, variações e carrinho",
+      "outcome": "verify",
+      "status": "verified",
+      "next_action": null
+    }
+  ],
+  "verification": {
+    "pages": 50,
+    "original_assets": 48,
+    "unit_tests": 11,
+    "desktop_mobile": "passed",
+    "cart": "add, update, remove and reload verified",
+    "filters": "desktop and mobile verified",
+    "recommendation": "real gateway request returned three Spanish catalog suggestions",
+    "payments": "no charge attempted; server correctly rejects unapproved prices",
+    "latest_harness": "build OK",
+    "production_provider": "not verified"
+  }
+}

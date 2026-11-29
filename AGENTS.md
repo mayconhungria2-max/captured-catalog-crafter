@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Store migration architecture
+- Keep the target TanStack runtime and pinned packages; migrate source content into file routes rather than copying deployment configuration.
+- Treat unapproved catalog prices as null and fail closed in every purchase path; this prevents accidental BRL-to-EUR relabeling.
+- Keep original product/category identifiers and use explicit Spanish URL mappings; this preserves catalog identity while localizing navigation.
+- Translate source text before rendering rather than mutating DOM nodes; this keeps SSR, accessibility and metadata consistent.
+- Track every source capability and external blocker in the migration ledger; incomplete provider verification must remain explicit.
+- Use original anonymous cart/favorite browser persistence with an independent store namespace; never store orders or personal checkout data there.
+- Keep source-controlled catalog data static until a management requirement exists; no source database or auth system was detected.
+- Validate variants, integer quantities and stock at cart updates and again server-side before purchase eligibility checks.
+- Keep draft indexing blocked until commercial and legal configuration is approved; regenerate sitemap from localized catalog URLs.

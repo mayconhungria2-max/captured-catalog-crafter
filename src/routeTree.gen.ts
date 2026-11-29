@@ -10,33 +10,245 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BuscarRouteImport } from './routes/buscar'
+import { Route as CarritoRouteImport } from './routes/carrito'
+import { Route as CategoriasRouteImport } from './routes/categorias'
+import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as CuentaRouteImport } from './routes/cuenta'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as FavoritosRouteImport } from './routes/favoritos'
+import { Route as FinalizarCompraRouteImport } from './routes/finalizar-compra'
+import { Route as GuiaDeTallasRouteImport } from './routes/guia-de-tallas'
+import { Route as NosotrosRouteImport } from './routes/nosotros'
+import { Route as RecomendarRouteImport } from './routes/recomendar'
+import { Route as SeguimientoPedidoRouteImport } from './routes/seguimiento-pedido'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as CategoriaSlugRouteImport } from './routes/categoria.$slug'
+import { Route as PoliticasSlugRouteImport } from './routes/politicas.$slug'
+import { Route as ProductoSlugRouteImport } from './routes/producto.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BuscarRoute = BuscarRouteImport.update({
+  id: '/buscar',
+  path: '/buscar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarritoRoute = CarritoRouteImport.update({
+  id: '/carrito',
+  path: '/carrito',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriasRoute = CategoriasRouteImport.update({
+  id: '/categorias',
+  path: '/categorias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CuentaRoute = CuentaRouteImport.update({
+  id: '/cuenta',
+  path: '/cuenta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavoritosRoute = FavoritosRouteImport.update({
+  id: '/favoritos',
+  path: '/favoritos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinalizarCompraRoute = FinalizarCompraRouteImport.update({
+  id: '/finalizar-compra',
+  path: '/finalizar-compra',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiaDeTallasRoute = GuiaDeTallasRouteImport.update({
+  id: '/guia-de-tallas',
+  path: '/guia-de-tallas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NosotrosRoute = NosotrosRouteImport.update({
+  id: '/nosotros',
+  path: '/nosotros',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecomendarRoute = RecomendarRouteImport.update({
+  id: '/recomendar',
+  path: '/recomendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeguimientoPedidoRoute = SeguimientoPedidoRouteImport.update({
+  id: '/seguimiento-pedido',
+  path: '/seguimiento-pedido',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriaSlugRoute = CategoriaSlugRouteImport.update({
+  id: '/categoria/$slug',
+  path: '/categoria/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliticasSlugRoute = PoliticasSlugRouteImport.update({
+  id: '/politicas/$slug',
+  path: '/politicas/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductoSlugRoute = ProductoSlugRouteImport.update({
+  id: '/producto/$slug',
+  path: '/producto/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/buscar': typeof BuscarRoute
+  '/carrito': typeof CarritoRoute
+  '/categorias': typeof CategoriasRoute
+  '/contacto': typeof ContactoRoute
+  '/cuenta': typeof CuentaRoute
+  '/faq': typeof FaqRoute
+  '/favoritos': typeof FavoritosRoute
+  '/finalizar-compra': typeof FinalizarCompraRoute
+  '/guia-de-tallas': typeof GuiaDeTallasRoute
+  '/nosotros': typeof NosotrosRoute
+  '/recomendar': typeof RecomendarRoute
+  '/seguimiento-pedido': typeof SeguimientoPedidoRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/categoria/$slug': typeof CategoriaSlugRoute
+  '/politicas/$slug': typeof PoliticasSlugRoute
+  '/producto/$slug': typeof ProductoSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/buscar': typeof BuscarRoute
+  '/carrito': typeof CarritoRoute
+  '/categorias': typeof CategoriasRoute
+  '/contacto': typeof ContactoRoute
+  '/cuenta': typeof CuentaRoute
+  '/faq': typeof FaqRoute
+  '/favoritos': typeof FavoritosRoute
+  '/finalizar-compra': typeof FinalizarCompraRoute
+  '/guia-de-tallas': typeof GuiaDeTallasRoute
+  '/nosotros': typeof NosotrosRoute
+  '/recomendar': typeof RecomendarRoute
+  '/seguimiento-pedido': typeof SeguimientoPedidoRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/categoria/$slug': typeof CategoriaSlugRoute
+  '/politicas/$slug': typeof PoliticasSlugRoute
+  '/producto/$slug': typeof ProductoSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/buscar': typeof BuscarRoute
+  '/carrito': typeof CarritoRoute
+  '/categorias': typeof CategoriasRoute
+  '/contacto': typeof ContactoRoute
+  '/cuenta': typeof CuentaRoute
+  '/faq': typeof FaqRoute
+  '/favoritos': typeof FavoritosRoute
+  '/finalizar-compra': typeof FinalizarCompraRoute
+  '/guia-de-tallas': typeof GuiaDeTallasRoute
+  '/nosotros': typeof NosotrosRoute
+  '/recomendar': typeof RecomendarRoute
+  '/seguimiento-pedido': typeof SeguimientoPedidoRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/categoria/$slug': typeof CategoriaSlugRoute
+  '/politicas/$slug': typeof PoliticasSlugRoute
+  '/producto/$slug': typeof ProductoSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/buscar'
+    | '/carrito'
+    | '/categorias'
+    | '/contacto'
+    | '/cuenta'
+    | '/faq'
+    | '/favoritos'
+    | '/finalizar-compra'
+    | '/guia-de-tallas'
+    | '/nosotros'
+    | '/recomendar'
+    | '/seguimiento-pedido'
+    | '/sitemap.xml'
+    | '/categoria/$slug'
+    | '/politicas/$slug'
+    | '/producto/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/buscar'
+    | '/carrito'
+    | '/categorias'
+    | '/contacto'
+    | '/cuenta'
+    | '/faq'
+    | '/favoritos'
+    | '/finalizar-compra'
+    | '/guia-de-tallas'
+    | '/nosotros'
+    | '/recomendar'
+    | '/seguimiento-pedido'
+    | '/sitemap.xml'
+    | '/categoria/$slug'
+    | '/politicas/$slug'
+    | '/producto/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/buscar'
+    | '/carrito'
+    | '/categorias'
+    | '/contacto'
+    | '/cuenta'
+    | '/faq'
+    | '/favoritos'
+    | '/finalizar-compra'
+    | '/guia-de-tallas'
+    | '/nosotros'
+    | '/recomendar'
+    | '/seguimiento-pedido'
+    | '/sitemap.xml'
+    | '/categoria/$slug'
+    | '/politicas/$slug'
+    | '/producto/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BuscarRoute: typeof BuscarRoute
+  CarritoRoute: typeof CarritoRoute
+  CategoriasRoute: typeof CategoriasRoute
+  ContactoRoute: typeof ContactoRoute
+  CuentaRoute: typeof CuentaRoute
+  FaqRoute: typeof FaqRoute
+  FavoritosRoute: typeof FavoritosRoute
+  FinalizarCompraRoute: typeof FinalizarCompraRoute
+  GuiaDeTallasRoute: typeof GuiaDeTallasRoute
+  NosotrosRoute: typeof NosotrosRoute
+  RecomendarRoute: typeof RecomendarRoute
+  SeguimientoPedidoRoute: typeof SeguimientoPedidoRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  CategoriaSlugRoute: typeof CategoriaSlugRoute
+  PoliticasSlugRoute: typeof PoliticasSlugRoute
+  ProductoSlugRoute: typeof ProductoSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +260,139 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/buscar': {
+      id: '/buscar'
+      path: '/buscar'
+      fullPath: '/buscar'
+      preLoaderRoute: typeof BuscarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/carrito': {
+      id: '/carrito'
+      path: '/carrito'
+      fullPath: '/carrito'
+      preLoaderRoute: typeof CarritoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categorias': {
+      id: '/categorias'
+      path: '/categorias'
+      fullPath: '/categorias'
+      preLoaderRoute: typeof CategoriasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cuenta': {
+      id: '/cuenta'
+      path: '/cuenta'
+      fullPath: '/cuenta'
+      preLoaderRoute: typeof CuentaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favoritos': {
+      id: '/favoritos'
+      path: '/favoritos'
+      fullPath: '/favoritos'
+      preLoaderRoute: typeof FavoritosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finalizar-compra': {
+      id: '/finalizar-compra'
+      path: '/finalizar-compra'
+      fullPath: '/finalizar-compra'
+      preLoaderRoute: typeof FinalizarCompraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guia-de-tallas': {
+      id: '/guia-de-tallas'
+      path: '/guia-de-tallas'
+      fullPath: '/guia-de-tallas'
+      preLoaderRoute: typeof GuiaDeTallasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nosotros': {
+      id: '/nosotros'
+      path: '/nosotros'
+      fullPath: '/nosotros'
+      preLoaderRoute: typeof NosotrosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recomendar': {
+      id: '/recomendar'
+      path: '/recomendar'
+      fullPath: '/recomendar'
+      preLoaderRoute: typeof RecomendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seguimiento-pedido': {
+      id: '/seguimiento-pedido'
+      path: '/seguimiento-pedido'
+      fullPath: '/seguimiento-pedido'
+      preLoaderRoute: typeof SeguimientoPedidoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categoria/$slug': {
+      id: '/categoria/$slug'
+      path: '/categoria/$slug'
+      fullPath: '/categoria/$slug'
+      preLoaderRoute: typeof CategoriaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politicas/$slug': {
+      id: '/politicas/$slug'
+      path: '/politicas/$slug'
+      fullPath: '/politicas/$slug'
+      preLoaderRoute: typeof PoliticasSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/producto/$slug': {
+      id: '/producto/$slug'
+      path: '/producto/$slug'
+      fullPath: '/producto/$slug'
+      preLoaderRoute: typeof ProductoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BuscarRoute: BuscarRoute,
+  CarritoRoute: CarritoRoute,
+  CategoriasRoute: CategoriasRoute,
+  ContactoRoute: ContactoRoute,
+  CuentaRoute: CuentaRoute,
+  FaqRoute: FaqRoute,
+  FavoritosRoute: FavoritosRoute,
+  FinalizarCompraRoute: FinalizarCompraRoute,
+  GuiaDeTallasRoute: GuiaDeTallasRoute,
+  NosotrosRoute: NosotrosRoute,
+  RecomendarRoute: RecomendarRoute,
+  SeguimientoPedidoRoute: SeguimientoPedidoRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  CategoriaSlugRoute: CategoriaSlugRoute,
+  PoliticasSlugRoute: PoliticasSlugRoute,
+  ProductoSlugRoute: ProductoSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
