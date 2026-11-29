@@ -12,8 +12,21 @@
       "capability": "catalog",
       "source": "src/lib/catalog.ts: catálogo estático, preços BRL e variações",
       "outcome": "migrate",
-      "status": "verified_with_pending_prices",
-      "next_action": "Owner must clarify approval of nominal EUR prices; all 20 currently null"
+      "status": "approved_prices_applied",
+      "next_action": null,
+      "pricing": {
+        "currency": "EUR",
+        "owner_approved_on": "2026-11-29",
+        "reference_date": "2026-11-27",
+        "brl_per_eur": 6.0246,
+        "fixed_price_mapping": {
+          "319.90": 53.1,
+          "249.90": 41.48,
+          "119.90": 19.9,
+          "89.90": 14.92
+        },
+        "exchange_fees_included": false
+      }
     },
     {
       "capability": "schema",
@@ -55,7 +68,7 @@
       "source": "Link Wiven para Princesa Rosa; checkout geral via WhatsApp BRL",
       "outcome": "preserve_pending_eur",
       "status": "blocked",
-      "next_action": "Stripe avaliado: EUR documentado em https://docs.stripe.com/currencies; sem integração ativa, aguardar preços/logística e conta do proprietário"
+      "next_action": "Stripe EUR evaluated but not connected; prices approved, await logistics, business/legal approval and owner account connection."
     },
     {
       "capability": "orders",
@@ -97,7 +110,7 @@
       "source": "Versão independente; original intocado",
       "outcome": "migrate",
       "status": "pending",
-      "next_action": "Não publicar checkout até aprovação de preços, logística e provedor"
+      "next_action": "Keep sales and indexing blocked until logistics, business/legal approval and payment provider verification."
     },
     {
       "capability": "verification",
@@ -110,12 +123,13 @@
   "verification": {
     "pages": 50,
     "original_assets": 48,
-    "unit_tests": 11,
+    "unit_tests": 15,
     "desktop_mobile": "passed",
     "cart": "add, update, remove and reload verified",
     "filters": "desktop and mobile verified",
     "recommendation": "real gateway request returned three Spanish catalog suggestions",
-    "payments": "no charge attempted; server correctly rejects unapproved prices",
+    "payments": "Approved price checkout verified in browser; payment button disabled and server rejects pending payment/delivery. No charge attempted.",
+    "approved_prices": "All four fixed EUR prices verified on product pages; cart 2 × 53.10 = 106.20 verified after reload; desktop 845px and mobile 390px have no horizontal overflow.",
     "latest_harness": "build OK",
     "production_provider": "not verified"
   }

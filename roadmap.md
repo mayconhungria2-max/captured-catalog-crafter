@@ -4,10 +4,10 @@
 - [x] Translate source content and metadata to Spanish Spain; create Spanish URLs.
 - [x] Remove BRL checkout paths and estimated conversions; fail closed on unapproved prices.
 - [x] Verify desktop/mobile navigation, product galleries, cart and images; retain concrete tests.
-- [ ] Owner approval required: EUR product/variant prices, logistics, business/legal facts and payment provider documentation/choice.
-- [ ] Live checkout, confirmed orders and payment webhooks: blocked by approved prices, logistics and Stripe account connection (evaluation only authorized).
+- [ ] Owner approval required: logistics, business/legal facts and payment provider setup.
+- [ ] Live checkout, confirmed orders and payment webhooks: blocked by logistics, business/legal approval and Stripe account connection (evaluation only authorized).
 - [x] Verify AI recommendations against retained provider.
 - [x] Evaluate Stripe EUR support without activating sales (owner selected Stripe evaluation).
 
 - [x] Clarify owner pricing intent: convert original BRL amounts rather than relabel nominal values.
-- [ ] Approve converted fixed EUR prices: ECB reference 2026-11-27, 1 EUR = 6.0246 BRL; 319.90 → 53.10, 249.90 → 41.48, 119.90 → 19.90, 89.90 → 14.92 (nearest cent, no exchange fees). Catalog remains null until owner approval.
+- [x] Approve and apply converted fixed EUR prices: ECB reference 2026-11-27, 1 EUR = 6.0246 BRL; 319.90 → 53.10, 249.90 → 41.48, 119.90 → 19.90, 89.90 → 14.92 (nearest cent, no exchange fees). Owner approved all four amounts; applied to all 20 products and existing variants.
