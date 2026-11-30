@@ -1,4 +1,8 @@
 # European store migration
+- [x] Analyze Workers compatibility and inventory original media before correcting deployment.
+- [ ] Prepare one Cloudflare Workers adapter, Wrangler and GitHub deployment instructions.
+- [ ] Verify all media locally, production output, routes and cart without changing the store.
+- [ ] Deliver deployment report with external configuration requirements and test results.
 - [x] Inspect original repository, routes, catalog, integrations and production capability gaps.
 - [x] Preserve original pages, assets, navigation, filters, variants, favorites and cart.
 - [x] Translate source content and metadata to Spanish Spain; create Spanish URLs.

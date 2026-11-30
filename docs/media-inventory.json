@@ -1,0 +1,496 @@
+{
+  "media": [
+    {
+      "path": "/images/products/auto-anel-azul.webp",
+      "sourcePointer": "src/assets/products/auto-anel-azul.webp.asset.json",
+      "originalFilename": "auto-anel-azul.webp",
+      "bytes": 3304,
+      "sha256": "537f03936efc916e15e4f8b01065614dc51abf3dfa3048206e6ae99ce6e1ecdd",
+      "contentType": "image/webp",
+      "width": 420,
+      "height": 420
+    },
+    {
+      "path": "/images/products/auto-anel-bege.webp",
+      "sourcePointer": "src/assets/products/auto-anel-bege.webp.asset.json",
+      "originalFilename": "auto-anel-bege.webp",
+      "bytes": 3354,
+      "sha256": "339def166da4fbb0d61bb3b122f628a4ab0ad08084c2610e642309254dedeb5a",
+      "contentType": "image/webp",
+      "width": 420,
+      "height": 420
+    },
+    {
+      "path": "/images/products/auto-anel-cinza.webp",
+      "sourcePointer": "src/assets/products/auto-anel-cinza.webp.asset.json",
+      "originalFilename": "auto-anel-cinza.webp",
+      "bytes": 2798,
+      "sha256": "d3185a9c9187aa3b4e9a455fb48fc005f5acb805c21dc7a75a809f2c7d325a5b",
+      "contentType": "image/webp",
+      "width": 420,
+      "height": 420
+    },
+    {
+      "path": "/images/products/auto-anel-preto.webp",
+      "sourcePointer": "src/assets/products/auto-anel-preto.webp.asset.json",
+      "originalFilename": "auto-anel-preto.webp",
+      "bytes": 30198,
+      "sha256": "8ab4be2484be37c67f99965fc316afa40563e1da6c9cd14ccd726a9fcbe6c668",
+      "contentType": "image/webp",
+      "width": 774,
+      "height": 700
+    },
+    {
+      "path": "/images/products/auto-classico.webp",
+      "sourcePointer": "src/assets/products/auto-classico.webp.asset.json",
+      "originalFilename": "auto-classico.webp",
+      "bytes": 14302,
+      "sha256": "8f62ce78c0978429836b4c964cf8b5f835927cee9496ead68265c6b6e1575742",
+      "contentType": "image/webp",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "path": "/images/products/auto-grande.webp",
+      "sourcePointer": "src/assets/products/auto-grande.webp.asset.json",
+      "originalFilename": "auto-grande.webp",
+      "bytes": 14612,
+      "sha256": "3f3ad80f3869a69232038b3b79f0db458d2413d5e396c4ceebe1db71d2cd6c5c",
+      "contentType": "image/webp",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "path": "/images/products/auto-mini.webp",
+      "sourcePointer": "src/assets/products/auto-mini.webp.asset.json",
+      "originalFilename": "auto-mini.webp",
+      "bytes": 17072,
+      "sha256": "fc435b4d2a29586eb43a1a6a140d4f5250a86468af9d0c7e42eba0b838b5b681",
+      "contentType": "image/webp",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "path": "/images/products/bubble-transparente-claro.webp",
+      "sourcePointer": "src/assets/products/bubble-transparente-claro.webp.asset.json",
+      "originalFilename": "bubble-transparente-claro.webp",
+      "bytes": 40948,
+      "sha256": "3df7f574f89baeefb3b9f7290967582d28e45450ed51e89788408beff524b238",
+      "contentType": "image/webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "/images/products/bubble-transparente.webp",
+      "sourcePointer": "src/assets/products/bubble-transparente.webp.asset.json",
+      "originalFilename": "bubble-transparente.webp",
+      "bytes": 30372,
+      "sha256": "4a8d7f06fb0fe379f563e00b8500d156a2148e6d06079cd396105d0e7841056d",
+      "contentType": "image/webp",
+      "width": 1100,
+      "height": 1100
+    },
+    {
+      "path": "/images/products/classico-preto.webp",
+      "sourcePointer": "src/assets/products/classico-preto.webp.asset.json",
+      "originalFilename": "classico-preto.webp",
+      "bytes": 26646,
+      "sha256": "17838e2db8fa00e7641fc69dc5266be868847edaf5224052cf13322fd4996d04",
+      "contentType": "image/webp",
+      "width": 1100,
+      "height": 1100
+    },
+    {
+      "path": "/images/products/classico-verde.webp",
+      "sourcePointer": "src/assets/products/classico-verde.webp.asset.json",
+      "originalFilename": "classico-verde.webp",
+      "bytes": 24892,
+      "sha256": "42d836a44c43f1bc2f459e2b02995974ae8889421cc1e0508500f7d47b94d102",
+      "contentType": "image/webp",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "path": "/images/products/collage-cortinas.png",
+      "sourcePointer": "src/assets/products/collage-cortinas.png.asset.json",
+      "originalFilename": "collage-cortinas.png",
+      "bytes": 343424,
+      "sha256": "b0dde5bcbbf9f6dd814dae89dfbab7dfc9a62673b4f9162a0861cd799b393503",
+      "contentType": "image/webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "/images/products/compacto-cinza.webp",
+      "sourcePointer": "src/assets/products/compacto-cinza.webp.asset.json",
+      "originalFilename": "compacto-cinza.webp",
+      "bytes": 31686,
+      "sha256": "f788e08381a55dc1579073cebd50c490885476b8b9b43c5abe0683955a0acf47",
+      "contentType": "image/webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "/images/products/compacto-marinho.webp",
+      "sourcePointer": "src/assets/products/compacto-marinho.webp.asset.json",
+      "originalFilename": "compacto-marinho.webp",
+      "bytes": 24778,
+      "sha256": "902c0c94823008bdc2f1e816a49a15dd9e82f03d6710acc945a8ae844bffbc5a",
+      "contentType": "image/webp",
+      "width": 1100,
+      "height": 1005
+    },
+    {
+      "path": "/images/products/compacto-preto.webp",
+      "sourcePointer": "src/assets/products/compacto-preto.webp.asset.json",
+      "originalFilename": "compacto-preto.webp",
+      "bytes": 28766,
+      "sha256": "72fa2d93f3793d8e83fd813c628df0c91507c0a5ed6cb7854f02bdfa1f38a08a",
+      "contentType": "image/webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "/images/products/cortina-azul-coroa.webp",
+      "sourcePointer": "src/assets/products/cortina-azul-coroa.webp.asset.json",
+      "originalFilename": "cortina-azul-coroa.webp",
+      "bytes": 344470,
+      "sha256": "ae351994ac97cc974adef9ea74df6dad8b8460a873bdd88079a366bd06c71458",
+      "contentType": "image/jpeg",
+      "width": 1170,
+      "height": 1150
+    },
+    {
+      "path": "/images/products/cortina-floral-amarelo.webp",
+      "sourcePointer": "src/assets/products/cortina-floral-amarelo.webp.asset.json",
+      "originalFilename": "cortina-floral-amarelo.webp",
+      "bytes": 308633,
+      "sha256": "8c607306d488b892516d72a7203f002d346648df83472f20dd1706c7cb0578ff",
+      "contentType": "image/jpeg",
+      "width": 1170,
+      "height": 1155
+    },
+    {
+      "path": "/images/products/cortina-frozen-lateral.webp",
+      "sourcePointer": "src/assets/products/cortina-frozen-lateral.webp.asset.json",
+      "originalFilename": "cortina-frozen-lateral.webp",
+      "bytes": 9502,
+      "sha256": "7fd5ec9e362c19fcec877a187636355dc42e76782bd8517329a810c847dc988a",
+      "contentType": "image/webp",
+      "width": 130,
+      "height": 326
+    },
+    {
+      "path": "/images/products/cortina-frozen-topo.webp",
+      "sourcePointer": "src/assets/products/cortina-frozen-topo.webp.asset.json",
+      "originalFilename": "cortina-frozen-topo.webp",
+      "bytes": 14086,
+      "sha256": "d321583e0741c18b868fa5bec6a2a6a37a8b96a4a2fc9b37fb6221a74668380d",
+      "contentType": "image/webp",
+      "width": 214,
+      "height": 280
+    },
+    {
+      "path": "/images/products/cortina-frozen.webp",
+      "sourcePointer": "src/assets/products/cortina-frozen.webp.asset.json",
+      "originalFilename": "cortina-frozen.webp",
+      "bytes": 237730,
+      "sha256": "e2a5859096b14313f5deefaf2e9f039db6d632ef4a1490662b63809129755862",
+      "contentType": "image/webp",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "path": "/images/products/cortina-lotus-verde.webp",
+      "sourcePointer": "src/assets/products/cortina-lotus-verde.webp.asset.json",
+      "originalFilename": "cortina-lotus-verde.webp",
+      "bytes": 307254,
+      "sha256": "11af78ef623abc1c537800ff9b45bf20aa8ddbeea9bb6bb623c2d3cdd4db42c4",
+      "contentType": "image/jpeg",
+      "width": 1168,
+      "height": 1139
+    },
+    {
+      "path": "/images/products/cortina-preto-urbano.webp",
+      "sourcePointer": "src/assets/products/cortina-preto-urbano.webp.asset.json",
+      "originalFilename": "cortina-preto-urbano.webp",
+      "bytes": 181925,
+      "sha256": "dc4d426aaa5492c0b8c904da9d206df3bcab65fc2b0351ae4ef88b5b2624d5c1",
+      "contentType": "image/jpeg",
+      "width": 1170,
+      "height": 1143
+    },
+    {
+      "path": "/images/products/cortina-princesa-rosa.webp",
+      "sourcePointer": "src/assets/products/cortina-princesa-rosa.webp.asset.json",
+      "originalFilename": "cortina-princesa-rosa.webp",
+      "bytes": 350753,
+      "sha256": "f61572c2bff6a7818786e8b4e478c19263f030255e190c54bc1e6031ec081f00",
+      "contentType": "image/jpeg",
+      "width": 1170,
+      "height": 1150
+    },
+    {
+      "path": "/images/products/floral-rosa.webp",
+      "sourcePointer": "src/assets/products/floral-rosa.webp.asset.json",
+      "originalFilename": "floral-rosa.webp",
+      "bytes": 61676,
+      "sha256": "4ab12ec8b1727ce1bdc695cd3146f6935e2c96773c280d97c334073641ecc484",
+      "contentType": "image/webp",
+      "width": 1100,
+      "height": 1100
+    },
+    {
+      "path": "/images/products/infantil-cortina-aranha.png",
+      "sourcePointer": "src/assets/products/infantil-cortina-aranha.png.asset.json",
+      "originalFilename": "infantil-cortina-aranha.png",
+      "bytes": 402082,
+      "sha256": "1d86029ec66b3112141e61e784df1b33a27b3d178b27a1fb4dad888593659283",
+      "contentType": "image/webp",
+      "width": 1098,
+      "height": 1433
+    },
+    {
+      "path": "/images/products/infantil-cortina-rosa.webp",
+      "sourcePointer": "src/assets/products/infantil-cortina-rosa.webp.asset.json",
+      "originalFilename": "infantil-cortina-rosa.webp",
+      "bytes": 310090,
+      "sha256": "b48c72fb408032e2286ac62bd0c77ab7f8df856435b73cf4b902d879d012afc5",
+      "contentType": "image/webp",
+      "width": 1098,
+      "height": 1433
+    },
+    {
+      "path": "/images/products/infantil-nuvens-azul.webp",
+      "sourcePointer": "src/assets/products/infantil-nuvens-azul.webp.asset.json",
+      "originalFilename": "infantil-nuvens-azul.webp",
+      "bytes": 32672,
+      "sha256": "ad74980ab14d484eafe0a13647b67c93b8dbec17752d2b13b05bd147c3ae81ea",
+      "contentType": "image/webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "/images/products/infantil-nuvens-lilas.webp",
+      "sourcePointer": "src/assets/products/infantil-nuvens-lilas.webp.asset.json",
+      "originalFilename": "infantil-nuvens-lilas.webp",
+      "bytes": 29716,
+      "sha256": "40b9c83aea483ce0ac7dcb760336b6bad294a4fe857629f6b6c69a05c8ea8181",
+      "contentType": "image/webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "/images/products/infantil-nuvens.webp",
+      "sourcePointer": "src/assets/products/infantil-nuvens.webp.asset.json",
+      "originalFilename": "infantil-nuvens.webp",
+      "bytes": 32440,
+      "sha256": "ab6720cb809286e37d28c7348e19807d4d4545bb4f30c522e2e2e8cf69ed15c1",
+      "contentType": "image/webp",
+      "width": 1100,
+      "height": 1100
+    },
+    {
+      "path": "/images/products/invertido-cinza.webp",
+      "sourcePointer": "src/assets/products/invertido-cinza.webp.asset.json",
+      "originalFilename": "invertido-cinza.webp",
+      "bytes": 38330,
+      "sha256": "c967d32e07170fb55cdeaba1a5e0f3656fdba01b78d6c9d3dea490532822b293",
+      "contentType": "image/webp",
+      "width": 1100,
+      "height": 1100
+    },
+    {
+      "path": "/images/products/invertido-marinho.webp",
+      "sourcePointer": "src/assets/products/invertido-marinho.webp.asset.json",
+      "originalFilename": "invertido-marinho.webp",
+      "bytes": 42872,
+      "sha256": "7b109a956d74ac20b24ecbe174b706694e01ac34ba6f0e553d01627cd4982bd8",
+      "contentType": "image/webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "/images/products/premium-preto.webp",
+      "sourcePointer": "src/assets/products/premium-preto.webp.asset.json",
+      "originalFilename": "premium-preto.webp",
+      "bytes": 33900,
+      "sha256": "c6bfe893f9da05ea1d6706424fb326b00bb4011d20a3dd3c7bcea4f531356c6b",
+      "contentType": "image/webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "/images/products/premium-vinho.webp",
+      "sourcePointer": "src/assets/products/premium-vinho.webp.asset.json",
+      "originalFilename": "premium-vinho.webp",
+      "bytes": 31864,
+      "sha256": "54b6115bac8ed1cbe7fb78d8de8df810dcd7252d9c8249f53cbab88246ebb127",
+      "contentType": "image/webp",
+      "width": 1100,
+      "height": 1100
+    },
+    {
+      "path": "/images/products/rua-cortina-rosa.png",
+      "sourcePointer": "src/assets/products/rua-cortina-rosa.webp.asset.json",
+      "originalFilename": "rua-cortina-rosa.webp",
+      "bytes": 2980489,
+      "sha256": "f76f0709c94cdaa816caa748f2fc2b4b99be6b20e1312d86175790bb422d63c9",
+      "contentType": "image/png",
+      "width": 982,
+      "height": 1601
+    },
+    {
+      "path": "/images/products/uv-lilas.webp",
+      "sourcePointer": "src/assets/products/uv-lilas.webp.asset.json",
+      "originalFilename": "uv-lilas.webp",
+      "bytes": 24556,
+      "sha256": "ae2585dd9f4f68cc838a4acaaf9e6226af85044b0430f65e1caf3470c1585444",
+      "contentType": "image/webp",
+      "width": 1100,
+      "height": 1100
+    },
+    {
+      "path": "/images/products/uv-rosa.webp",
+      "sourcePointer": "src/assets/products/uv-rosa.webp.asset.json",
+      "originalFilename": "uv-rosa.webp",
+      "bytes": 54764,
+      "sha256": "b9bf515157c7fd844d31a195feae047a9228383cf7a63a948063de001b350bc6",
+      "contentType": "image/webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "/images/reviews/avaliacao-cliente-video-capa.webp",
+      "sourcePointer": "src/assets/reviews/avaliacao-cliente-video-capa.webp.asset.json",
+      "originalFilename": "avaliacao-cliente-video-capa.webp",
+      "bytes": 11080,
+      "sha256": "abdb2ef57388dbcfabb694dd830df24f7cc61f6f591337bd0ec7d2b282cbda97",
+      "contentType": "image/webp",
+      "width": 600,
+      "height": 940
+    },
+    {
+      "path": "/images/reviews/avaliacao-cliente-video.mp4",
+      "sourcePointer": "src/assets/reviews/avaliacao-cliente-video.mp4.asset.json",
+      "originalFilename": "avaliacao-cliente-video.mp4",
+      "bytes": 1235459,
+      "sha256": "83b66bf55c36c67931fec65326187cf8227d4f5646ead06c72c9ad3e71500645",
+      "contentType": "video/mp4"
+    },
+    {
+      "path": "/images/reviews/azul-aberto.webp",
+      "sourcePointer": "src/assets/reviews/azul-aberto.webp.asset.json",
+      "originalFilename": "azul-aberto.webp",
+      "bytes": 4316,
+      "sha256": "775edbeb0ced3521cb75fcdca3e37d3eef618b466a2434cb4fbe0ac5a36c3079",
+      "contentType": "image/webp",
+      "width": 130,
+      "height": 130
+    },
+    {
+      "path": "/images/reviews/branco-cabo.webp",
+      "sourcePointer": "src/assets/reviews/branco-cabo.webp.asset.json",
+      "originalFilename": "branco-cabo.webp",
+      "bytes": 18042,
+      "sha256": "8df751224618406e06918d4c2cb11c6917468615db1bde9cb9acc5188c762f06",
+      "contentType": "image/webp",
+      "width": 450,
+      "height": 600
+    },
+    {
+      "path": "/images/reviews/branco-fechado.webp",
+      "sourcePointer": "src/assets/reviews/branco-fechado.webp.asset.json",
+      "originalFilename": "branco-fechado.webp",
+      "bytes": 58052,
+      "sha256": "9c18e77e376af248671b33fcb1695eb615bad916955be810192f345a2d22c86c",
+      "contentType": "image/webp",
+      "width": 900,
+      "height": 761
+    },
+    {
+      "path": "/images/reviews/cliente-preto-aberto.webp",
+      "sourcePointer": "src/assets/reviews/cliente-preto-aberto.webp.asset.json",
+      "originalFilename": "cliente-preto-aberto.webp",
+      "bytes": 35314,
+      "sha256": "f67aa792d4dcd3cfdf1ae1e214154393e1a09b6f2978abaceaf7a3cc15062a40",
+      "contentType": "image/webp",
+      "width": 594,
+      "height": 900
+    },
+    {
+      "path": "/images/reviews/interno-reforcado.webp",
+      "sourcePointer": "src/assets/reviews/interno-reforcado.webp.asset.json",
+      "originalFilename": "interno-reforcado.webp",
+      "bytes": 44920,
+      "sha256": "262af1671b57918006bb99c6784ea75713b8edab2023d172478b06762dcdf9a5",
+      "contentType": "image/webp",
+      "width": 675,
+      "height": 900
+    },
+    {
+      "path": "/images/reviews/marinho-mesa.webp",
+      "sourcePointer": "src/assets/reviews/marinho-mesa.webp.asset.json",
+      "originalFilename": "marinho-mesa.webp",
+      "bytes": 62368,
+      "sha256": "e5a7f5b8dea65f4f5a1629272ac3cd9499c5e83a770f3e4dc4d1df2bd866f541",
+      "contentType": "image/webp",
+      "width": 675,
+      "height": 900
+    },
+    {
+      "path": "/images/reviews/transparente-aberto.webp",
+      "sourcePointer": "src/assets/reviews/transparente-aberto.webp.asset.json",
+      "originalFilename": "transparente-aberto.webp",
+      "bytes": 59700,
+      "sha256": "41ec6fe7bf9d434482d5a8e23253ae8a41e28596086f9d58609e98040f285629",
+      "contentType": "image/webp",
+      "width": 628,
+      "height": 900
+    },
+    {
+      "path": "/images/reviews/transparente-rosa-fechado.webp",
+      "sourcePointer": "src/assets/reviews/transparente-rosa-fechado.webp.asset.json",
+      "originalFilename": "transparente-rosa-fechado.webp",
+      "bytes": 35278,
+      "sha256": "fe3735e7b155745cc1788ec3bb04386d9b751ddc2eb1eb9a06230d6c98f9ac41",
+      "contentType": "image/webp",
+      "width": 900,
+      "height": 406
+    },
+    {
+      "path": "/images/reviews/transparente-rua.webp",
+      "sourcePointer": "src/assets/reviews/transparente-rua.webp.asset.json",
+      "originalFilename": "transparente-rua.webp",
+      "bytes": 93824,
+      "sha256": "faae1339c6920cf3caa06e1423d30ae0615d93b01b4b583934fd2db2128dd569",
+      "contentType": "image/webp",
+      "width": 675,
+      "height": 900
+    },
+    {
+      "path": "/images/reviews/vermelho-aberto.webp",
+      "sourcePointer": "src/assets/reviews/vermelho-aberto.webp.asset.json",
+      "originalFilename": "vermelho-aberto.webp",
+      "bytes": 22590,
+      "sha256": "b7117b5be13dfe8a2e62175e050ed4a4440c392a2cd568e6c831914d8a1f7b89",
+      "contentType": "image/webp",
+      "width": 602,
+      "height": 900
+    },
+    {
+      "path": "/favicon.svg",
+      "bytes": 362,
+      "sha256": "18b5a8d3fb003cac23527894d61285841219cf085bb41d630295ce0b98fed254",
+      "contentType": "image/svg+xml"
+    },
+    {
+      "path": "/favicon.ico",
+      "bytes": 20373,
+      "sha256": "dd821076a9b03adc2173c93956226aea3d92482d7578fc4339c5d3a2e9c24586",
+      "contentType": "image/x-icon"
+    }
+  ],
+  "missing": [],
+  "inlineLogo": "src/components/site/Logo.tsx"
+}

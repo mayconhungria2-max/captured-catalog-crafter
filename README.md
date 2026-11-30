@@ -1,26 +1,34 @@
-# Captured Catalog Crafter
+# Mr Guarda Chuva — Europa
 
-Implement exactly the screenshot and nothing else
+Loja em espanhol, com catálogo e preços em EUR preservados. Hospedagem preparada para Cloudflare Workers com arquivos estáticos incluídos no repositório.
 
-This project was built with [Lovable](https://lovable.dev).
+## Desenvolvimento
 
-**Live app**: https://captured-catalog-crafter.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/db2e7783-ee9d-4b38-a8b9-9561b79c6266).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Use Bun 1.4.4 e Node 22 ou posterior. Não troque versões fixadas do TanStack, Nitro ou Vite para realizar a implantação.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install --frozen-lockfile
+bun run dev
 ```
+
+O ambiente Lovable continua usando a mesma configuração de desenvolvimento.
+
+## Cloudflare Workers
+
+```sh
+bun run check:assets
+bun run test -- --maxWorkers=2
+bun run build
+bun run deploy:check
+bun run deploy
+```
+
+Configure primeiro as variáveis e segredos descritos em [docs/cloudflare-deploy.md](docs/cloudflare-deploy.md). O build gera a configuração final de Wrangler; não publique apenas a pasta de imagens como um site estático.
+
+- [Análise da compatibilidade](docs/cloudflare-analysis.md)
+- [Guia de implantação e GitHub](docs/cloudflare-deploy.md)
+- [Inventário de mídia e integridade](docs/media-inventory.json)
+
+Todas as 48 mídias originais estão em `public/images`, além dos dois favicons existentes. Os antigos ponteiros em `src/assets` permanecem como registro de origem, mas não são importados pela loja.
+
+As compras permanecem bloqueadas conforme a configuração comercial existente. Esta preparação não conecta Stripe, não ativa vendas e não migra o banco ou o serviço de recomendações.

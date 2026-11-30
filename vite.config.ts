@@ -15,18 +15,13 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
-  // Cloudflare Workers build (outside Lovable). Output: .output/ with server/wrangler.json and
-  // .wrangler/deploy/config.json, so `wrangler deploy` from the repo root picks it up.
+  // One official Nitro Workers adapter. Root wrangler.json is merged into the generated
+  // server/wrangler.json; .wrangler/deploy/config.json selects the actual build output.
   nitro: {
     preset: "cloudflare-module",
     cloudflare: {
       deployConfig: true,
       nodeCompat: true,
-      wrangler: {
-        name: "mr-guarda-chuva-europa",
-        compatibility_date: "2026-08-04",
-        observability: { enabled: true },
-      },
     },
   },
 });
