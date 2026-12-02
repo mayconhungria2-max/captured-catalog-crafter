@@ -15,3 +15,5 @@
 
 - [x] Clarify owner pricing intent: convert original BRL amounts rather than relabel nominal values.
 - [x] Approve and apply converted fixed EUR prices: ECB reference 2026-11-27, 1 EUR = 6.0246 BRL; 319.90 → 53.10, 249.90 → 41.48, 119.90 → 19.90, 89.90 → 14.92 (nearest cent, no exchange fees). Owner approved all four amounts; applied to all 20 products and existing variants.
+- [x] Stripe connected with the owner's own account (key stored as a secret, test mode first).
+- [ ] Stripe checkout and webhook: waits on shipping countries/rates, taxes and legal business details before sales are enabled.
