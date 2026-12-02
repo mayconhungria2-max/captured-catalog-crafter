@@ -14,5 +14,5 @@ export function couponDiscount(subtotal: number | null, code: string | null) {
 }
 export function pixDiscount(_amount: number | null) { return 0; }
 export function hasFreeShipping(amount: number | null) {
- return amount !== null && STORE.freeShippingFrom !== null && amount >= STORE.freeShippingFrom;
+ return amount !== null && STORE.freeShippingFrom !== null && Math.round(amount * 100) > Math.round(STORE.freeShippingFrom * 100);
 }

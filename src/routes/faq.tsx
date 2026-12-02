@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { STORE } from "@/lib/store-config";
-import { formatEUR } from "@/lib/format";
+import { SHIPPING_SUMMARY, SHIPPING_TERMS, TAX_SUMMARY } from "@/lib/store-config";
 import { PageHeader } from "@/components/site/PageHeader";
 import { pageMeta } from "@/components/site/headMeta";
 
@@ -9,7 +8,9 @@ const QUESTIONS = [
   ["¿Se ve el camino desde dentro de la cortina?", "Sí. La cortina es transparente para que puedas ver el camino con seguridad."],
   ["¿Cómo elijo la talla?", "En la página de cada producto encontrarás la pestaña Medidas y la Guía de tallas. Cuando el proveedor aún no ha confirmado alguna medida, mostramos «Medidas en actualización». En ese caso, escríbenos por WhatsApp."],
   ["¿Qué métodos de pago aceptáis?", "Estamos evaluando el pago en euros. Las compras aún no están habilitadas."],
-  ["¿Hay envío gratuito?", "Los gastos y las condiciones de envío para Europa están pendientes de confirmar."],
+  ["¿Hay envío gratuito?", SHIPPING_TERMS],
+  ["¿Dónde entregáis y cuánto tarda?", SHIPPING_SUMMARY],
+  ["¿Se cobran impuestos adicionales?", TAX_SUMMARY],
   ["¿Puedo cambiar o devolver un producto?", "Los plazos y las condiciones de cambios y devoluciones están pendientes de confirmación para Europa."],
   ["¿Cómo puedo seguir mi pedido?", "Usa la página de seguimiento de pedidos o escríbenos por WhatsApp con el número de pedido."],
 ] as const;

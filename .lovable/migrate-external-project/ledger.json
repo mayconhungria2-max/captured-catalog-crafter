@@ -68,7 +68,7 @@
       "source": "Link Wiven para Princesa Rosa; checkout geral via WhatsApp BRL",
       "outcome": "preserve_pending_eur",
       "status": "blocked",
-      "next_action": "Stripe EUR evaluated but not connected; prices approved, await logistics, business/legal approval and owner account connection."
+      "next_action": "Owner Stripe account connected in previous step; checkout/webhook not implemented. Await shipping rate at or below EUR 199 and owner-entered legal disclosures before enabling sales."
     },
     {
       "capability": "orders",
@@ -89,7 +89,7 @@
       "source": "WhatsApp, Instagram, Google Fonts; ViaCEP Brasil; câmbio estimado",
       "outcome": "adapt",
       "status": "preview_verified",
-      "next_action": "Owner confirmation of logistics and original social/customer content"
+      "next_action": "Worldwide delivery, free shipping strictly above EUR 199 and 7–15 days approved. Paid shipping at or below EUR 199 remains unknown; original social/customer content still needs owner review."
     },
     {
       "capability": "public_endpoints",
@@ -103,7 +103,7 @@
       "source": "Nenhuma credencial no repositório; AI SDK usa ambiente",
       "outcome": "preserve",
       "status": "verified",
-      "next_action": "Stripe not connected or implemented; no credential requested during evaluation"
+      "next_action": "Stripe credential stored securely in previous step; never expose it. Checkout/webhook implementation and production verification remain pending."
     },
     {
       "capability": "cutover",
@@ -123,12 +123,13 @@
   "verification": {
     "pages": 50,
     "original_assets": 48,
-    "unit_tests": 15,
+    "unit_tests": 22,
     "desktop_mobile": "passed",
     "cart": "add, update, remove and reload verified",
     "filters": "desktop and mobile verified",
     "recommendation": "real gateway request returned three Spanish catalog suggestions",
-    "payments": "Approved price checkout verified in browser; payment button disabled and server rejects pending payment/delivery. No charge attempted.",
+    "payments": "Payment button remains disabled and server rejects purchase. No charge attempted; shipping charge at or below EUR 199 and legal disclosures remain pending.",
+    "shipping": "Worldwide delivery; strictly above EUR 199 ships free; estimate 7–15 days; taxes borne by seller. Browser verified 1 item shipping unknown and 4 × EUR 53.10 = EUR 212.40 shipping free after reload; international postcode accepted, no mobile overflow or runtime errors.",
     "approved_prices": "All four fixed EUR prices verified on product pages; cart 2 × 53.10 = 106.20 verified after reload; desktop 845px and mobile 390px have no horizontal overflow.",
     "latest_harness": "build OK",
     "production_provider": "not verified"

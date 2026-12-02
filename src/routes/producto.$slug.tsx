@@ -4,7 +4,7 @@ import { useMemo, useState, type MouseEvent } from "react";
 import { toast } from "sonner";
 import { getProduct, relatedProducts, sizePrice, getCategory, FEATURE_LABELS } from "@/lib/catalog";
 import { formatEUR, installmentText } from "@/lib/format";
-import { STORE, whatsappLink } from "@/lib/store-config";
+import { STORE, SHIPPING_SUMMARY, SHIPPING_TERMS, whatsappLink } from "@/lib/store-config";
 import { useShop } from "@/lib/shop-store";
 import { cn } from "@/lib/utils";
 import { ProductGrid } from "@/components/site/ProductCard";
@@ -267,7 +267,7 @@ function ProductPage() {
           </Button>
 
           <ul className="mt-6 space-y-2 rounded-2xl bg-secondary/60 p-4 text-sm">
-            <li className="flex gap-3"><Truck className="h-5 w-5 shrink-0 text-primary"/> Destinos, gastos y plazos de entrega pendientes de confirmar.</li>
+            <li className="flex gap-3"><Truck className="h-5 w-5 shrink-0 text-primary"/> {SHIPPING_SUMMARY}</li>
             <li className="flex gap-3"><ShieldCheck className="h-5 w-5 shrink-0 text-primary"/> Pago en euros pendiente de habilitación.</li>
           </ul>
 
@@ -304,7 +304,8 @@ function ProductPage() {
                 <MeasurementsTable product={product} />
               ) : (
                 <div className="space-y-2 text-sm text-muted-foreground">
-                  <p>Las zonas de envío, los plazos y los gastos de envío están pendientes de confirmación para Europa.</p>
+                  <p>{SHIPPING_SUMMARY}</p>
+                  <p>{SHIPPING_TERMS}</p>
                   <p>El plazo para solicitar cambios o devoluciones está pendiente de confirmación para Europa.</p>
                   <Link to="/politicas/$slug" params={{ slug: "cambios-y-devoluciones" }} className="font-medium text-primary hover:underline">Leer la política de cambios</Link>
                 </div>
