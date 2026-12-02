@@ -8,8 +8,8 @@
 - [x] Translate source content and metadata to Spanish Spain; create Spanish URLs.
 - [x] Remove BRL checkout paths and estimated conversions; fail closed on unapproved prices.
 - [x] Verify desktop/mobile navigation, product galleries, cart and images; retain concrete tests.
-- [x] Apply worldwide delivery, free shipping strictly above EUR 199, 7–15 day estimate and seller-paid taxes; retain tests.
-- [ ] Owner input required: shipping charge at or below EUR 199; owner will enter legal company details manually.
+- [x] Apply worldwide delivery, free shipping on every order (no minimum), 7–15 day estimate and seller-paid taxes; retain tests.
+- [ ] Owner input required: owner will enter legal company details manually.
 - [ ] Live checkout, confirmed orders and payment webhooks: blocked by missing paid shipping rate and mandatory legal disclosures; no live charges authorized yet.
 - [x] Verify AI recommendations against retained provider.
 - [x] Evaluate Stripe EUR support without activating sales (owner selected Stripe evaluation).
