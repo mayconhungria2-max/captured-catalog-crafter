@@ -67,8 +67,8 @@
       "capability": "payments",
       "source": "Link Wiven para Princesa Rosa; checkout geral via WhatsApp BRL",
       "outcome": "preserve_pending_eur",
-      "status": "blocked",
-      "next_action": "Owner Stripe account connected in previous step; checkout/webhook not implemented. Shipping is now free on every order with no minimum; enable sales only after owner-entered legal disclosures and a verified Stripe payment flow."
+      "status": "test_wiring_ready",
+      "next_action": "Test-mode checkout wiring is in place: server-side quote from approved catalog prices, a guard that only lets Stripe test keys open a payment page, and a signature-verifying webhook endpoint. The connected key is a restricted live key, so no payment page can open and no charge is possible until the owner supplies a Stripe test key and a webhook signing secret. Sales stay disabled until the owner-entered legal disclosures are published."
     },
     {
       "capability": "orders",
@@ -110,7 +110,7 @@
       "source": "Versão independente; original intocado",
       "outcome": "migrate",
       "status": "pending",
-      "next_action": "Keep sales and indexing blocked until logistics, business/legal approval and payment provider verification."
+      "next_action": "Enable live sales only after: owner legal disclosures published, Stripe test-mode payment verified with a test key, webhook signing secret configured, and order storage decided."
     },
     {
       "capability": "verification",
@@ -132,6 +132,7 @@
     "shipping": "Worldwide delivery; free shipping on every order with no minimum amount; estimate 7–15 days; taxes borne by seller.",
     "approved_prices": "All four fixed EUR prices verified on product pages; cart 2 × 53.10 = 106.20 verified after reload; desktop 845px and mobile 390px have no horizontal overflow.",
     "latest_harness": "build OK",
-    "production_provider": "not verified"
+    "production_provider": "not verified",
+    "stripe_test_wiring": "12 unit tests: key classification (sk_test/rk_test -> test, sk_live/rk_live -> live), payment page allowed only in test mode, quote of 2 curtain units = 10620 cents from catalog, cheapest product = 1492 cents, unknown variant and bad quantities refused, reference format, real purchase still blocked. Browser: checkout button shows the test-key refusal and opens no payment page; webhook returns 503 without a signing secret. Typecheck clean."
   }
 }

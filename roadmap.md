@@ -18,3 +18,4 @@
 - [x] Approve and apply converted fixed EUR prices: ECB reference 2026-11-27, 1 EUR = 6.0246 BRL; 319.90 → 53.10, 249.90 → 41.48, 119.90 → 19.90, 89.90 → 14.92 (nearest cent, no exchange fees). Owner approved all four amounts; applied to all 20 products and existing variants.
 - [x] Stripe connected with the owner's own account (key stored as a secret, test mode first).
 - [ ] Stripe checkout and webhook: connected account retained; implementation/testing waits on paid shipping rate and manually supplied legal details before sales are enabled.
+- [ ] Stripe test-mode payment flow: server-side quote, test-key-only guard, webhook endpoint; awaiting owner's Stripe test key before a real test run.
