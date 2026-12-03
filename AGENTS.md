@@ -41,3 +41,4 @@ use the editor.
 - Keep source-controlled catalog data static until a management requirement exists; no source database or auth system was detected.
 - Validate variants, integer quantities and stock at cart updates and again server-side before purchase eligibility checks.
 - Keep draft indexing blocked until commercial and legal configuration is approved; regenerate sitemap from localized catalog URLs.
+- Open a payment page only from a Stripe test-mode key, with prices quoted server-side from the catalog; a live key must never reach checkout while sales are unapproved, so an accidental click cannot charge a customer.
