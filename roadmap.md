@@ -19,3 +19,4 @@
 - [x] Stripe connected with the owner's own account (key stored as a secret, test mode first).
 - [ ] Stripe checkout and webhook: connected account retained; implementation/testing waits on paid shipping rate and manually supplied legal details before sales are enabled.
 - [ ] Stripe test-mode payment flow: server-side quote, test-key-only guard, webhook endpoint; awaiting owner's Stripe test key before a real test run.
+- [ ] Replace the managed Stripe credential through the Stripe integration's secure form, not the generic secrets form; awaiting owner submission.
