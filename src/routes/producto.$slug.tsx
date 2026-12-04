@@ -268,7 +268,7 @@ function ProductPage() {
 
           <ul className="mt-6 space-y-2 rounded-2xl bg-secondary/60 p-4 text-sm">
             <li className="flex gap-3"><Truck className="h-5 w-5 shrink-0 text-primary"/> {SHIPPING_SUMMARY}</li>
-            <li className="flex gap-3"><ShieldCheck className="h-5 w-5 shrink-0 text-primary"/> Pago en euros pendiente de habilitación.</li>
+            <li className="flex gap-3"><ShieldCheck className="h-5 w-5 shrink-0 text-primary"/> Pago seguro con Stripe en euros.</li>
           </ul>
 
           <div className="mt-8">

@@ -1,21 +1,171 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LockKeyhole } from "lucide-react";
+import { CheckCircle2, LockKeyhole } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/site/PageHeader";
 import { TotalsBlock } from "@/components/site/OrderSummary";
 import { useShop } from "@/lib/shop-store";
-import { checkPurchase, startCheckout } from "@/lib/checkout.functions";
+import { startCheckout, verifyCheckout } from "@/lib/checkout.functions";
+import { formatEUR } from "@/lib/format";
 import { pageMeta } from "@/components/site/headMeta";
-type CheckoutSearch={pago?:string;ref?:string};
-export const Route=createFileRoute("/finalizar-compra")({validateSearch:(search:Record<string,unknown>):CheckoutSearch=>{const out:CheckoutSearch={};const pago=search["pago"];const ref=search["ref"];if(typeof pago==="string")out["pago"]=pago;if(typeof ref==="string")out["ref"]=ref;return out;},head:()=>({meta:pageMeta("Finalizar compra","Revisa tu pedido y tus datos de entrega. Compras pendientes de habilitación.",{noindex:true})}),component:CheckoutPage});
-function CheckoutPage(){
- const {resolved,items}=useShop();const check=useServerFn(checkPurchase);const start=useServerFn(startCheckout);const search=Route.useSearch();const [message,setMessage]=useState("Las compras aún no están disponibles. Estamos confirmando las condiciones de pago y entrega en Europa.");const [busy,setBusy]=useState(false);const [testBusy,setTestBusy]=useState(false);
- const testNotice=search.pago==="prueba-exitosa"?`Pago de prueba completado. Referencia: ${search.ref||"sin identificar"}. No es una venta real.`:search.pago==="prueba-cancelada"?"Has cancelado el pago de prueba. No se ha realizado ningún cobro.":"";
- if(!resolved.length)return <><PageHeader title="Finalizar compra"/><div className="mx-auto max-w-md px-4 text-center"><p>Tu cesta está vacía.</p><Button asChild className="mt-6 rounded-full"><Link to="/categorias">Elegir productos</Link></Button></div></>;
- async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);try{const result=await check({data:{lines:items}});setMessage(result.ok?"El pago está pendiente de configuración.":result.reason);}catch{setMessage("No se ha podido comprobar el pedido. No se ha realizado ningún cobro.");}finally{setBusy(false);}}
- async function testPayment(){setTestBusy(true);try{const result=await start({data:{lines:items}});if(result.ok){window.location.href=result.url;}else{setMessage(result.reason);}}catch{setMessage("No se ha podido abrir el pago de prueba. No se ha realizado ningún cobro.");}finally{setTestBusy(false);}}
- const fields=[['Nombre y apellidos','name','name'],['Correo electrónico','email','email'],['Teléfono','tel','tel'],['País','country','country-name'],['Provincia','province','address-level1'],['Ciudad','city','address-level2'],['Dirección','address','address-line1'],['Código postal','postal','postal-code']] as const;
- return <><PageHeader title="Finalizar compra"/><form onSubmit={submit} className="mx-auto grid max-w-7xl gap-8 px-4 lg:grid-cols-[1fr_380px]"><div><h2 className="mb-5 text-2xl font-semibold">Tus datos y entrega</h2><div className="grid gap-4 sm:grid-cols-2">{fields.map(([label,name,complete])=><label key={name} className="block text-sm"><span className="mb-1 block font-medium">{label}</span><input name={name} autoComplete={complete} type={name==='email'?'email':name==='tel'?'tel':'text'} defaultValue={name==='country'?'España':undefined} className="h-11 w-full rounded-xl border border-input bg-card px-3"/></label>)}</div><section className="mt-8 border-t border-border pt-6"><h2 className="flex items-center gap-2 text-2xl font-semibold"><LockKeyhole className="h-5 w-5 text-primary"/> Pago</h2><p className="mt-3 text-sm text-muted-foreground" role="status">{message}</p><p className="mt-2 text-xs text-muted-foreground">No se realizará ningún cobro ni se enviarán tus datos de entrega.</p></section></div><aside className="h-fit space-y-5 rounded-lg border border-border bg-card p-5"><h2 className="text-2xl font-semibold">Tu pedido</h2><ul className="space-y-3">{resolved.map(i=><li key={i.key} className="flex gap-3"><img src={i.image} alt={i.product.name} className="h-16 w-14 rounded-md object-cover"/><div className="text-sm"><p className="font-medium">{i.product.name}</p><p className="text-muted-foreground">{i.color} · {i.size} · {i.quantity} ud.</p></div></li>)}</ul><TotalsBlock/>{testNotice&&<p className="rounded-lg bg-muted px-3 py-2 text-xs text-muted-foreground" role="status">{testNotice}</p>}<Button disabled className="h-12 w-full rounded-full"><LockKeyhole/> Pago no disponible</Button><Button type="button" variant="outline" disabled={testBusy} className="w-full rounded-full" onClick={testPayment}>{testBusy?'Abriendo pago de prueba…':'Probar pago de prueba'}</Button><Button type="submit" variant="outline" disabled={busy} className="w-full rounded-full">{busy?'Comprobando…':'Comprobar disponibilidad'}</Button><Link to="/carrito" className="block text-center text-sm text-primary">Volver a la cesta</Link></aside></form></>;
+
+type CheckoutSearch = { pago?: string; session_id?: string };
+type Confirmation = { reference: string; totalCents: number | null };
+
+export const Route = createFileRoute("/finalizar-compra")({
+  validateSearch: (search: Record<string, unknown>): CheckoutSearch => {
+    const out: CheckoutSearch = {};
+    if (typeof search["pago"] === "string") out["pago"] = search["pago"];
+    if (typeof search["session_id"] === "string") out["session_id"] = search["session_id"];
+    return out;
+  },
+  head: () => ({
+    meta: pageMeta("Finalizar compra", "Revisa tu pedido y paga de forma segura en euros con Stripe.", { noindex: true }),
+  }),
+  component: CheckoutPage,
+});
+
+function CheckoutPage() {
+  const { resolved, items, clear } = useShop();
+  const start = useServerFn(startCheckout);
+  const verify = useServerFn(verifyCheckout);
+  const search = Route.useSearch();
+  const [message, setMessage] = useState("Serás redirigido a Stripe para introducir tus datos y pagar en euros.");
+  const [busy, setBusy] = useState(false);
+  const [verifying, setVerifying] = useState(false);
+  const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
+  const [verificationError, setVerificationError] = useState("");
+
+  useEffect(() => {
+    if (search.pago === "cancelada") {
+      setMessage("Has cancelado el pago. No se ha realizado ningún cobro; tu cesta sigue guardada.");
+      return;
+    }
+    if (search.pago !== "completado") return;
+    if (!search.session_id) {
+      setVerificationError("Falta el identificador del pago. Consulta tu pedido antes de intentar pagar de nuevo.");
+      return;
+    }
+
+    let active = true;
+    setVerifying(true);
+    setVerificationError("");
+    void verify({ data: { sessionId: search.session_id } })
+      .then((result) => {
+        if (!active) return;
+        if (result.ok && result.paid) {
+          setConfirmation({ reference: result.reference, totalCents: result.totalCents });
+          clear();
+        } else if (result.ok) {
+          setVerificationError("Stripe todavía no confirma este pago. No se ha vaciado tu cesta.");
+        } else {
+          setVerificationError(result.reason);
+        }
+      })
+      .catch(() => {
+        if (active) setVerificationError("No se ha podido comprobar el pago. Consulta tu pedido antes de intentar pagar de nuevo.");
+      })
+      .finally(() => {
+        if (active) setVerifying(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [search.pago, search.session_id, verify, clear]);
+
+  if (confirmation) {
+    return (
+      <>
+        <PageHeader title="Pago recibido" />
+        <section className="mx-auto max-w-xl rounded-2xl border border-border bg-card px-6 py-10 text-center">
+          <CheckCircle2 className="mx-auto h-12 w-12 text-primary" />
+          <h2 className="mt-4 text-2xl font-semibold">Gracias por tu compra</h2>
+          <p className="mt-3 text-muted-foreground">Stripe ha confirmado tu pago{confirmation.totalCents === null ? "" : ` de ${formatEUR(confirmation.totalCents / 100)}`}.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Referencia del pedido: <strong>{confirmation.reference}</strong></p>
+          <Button asChild className="mt-6 rounded-full"><Link to="/seguimiento-pedido">Consultar mi pedido</Link></Button>
+        </section>
+      </>
+    );
+  }
+
+  if (verifying || verificationError) {
+    return (
+      <>
+        <PageHeader title="Comprobar el pago" />
+        <div className="mx-auto max-w-xl px-4 text-center">
+          <p role="status">{verifying ? "Estamos comprobando el pago directamente con Stripe…" : verificationError}</p>
+          {!verifying && <Button asChild variant="outline" className="mt-6 rounded-full"><Link to="/seguimiento-pedido">Consultar mi pedido</Link></Button>}
+        </div>
+      </>
+    );
+  }
+
+  if (!resolved.length) {
+    return (
+      <>
+        <PageHeader title="Finalizar compra" />
+        <div className="mx-auto max-w-md px-4 text-center">
+          <p>Tu cesta está vacía.</p>
+          <Button asChild className="mt-6 rounded-full"><Link to="/categorias">Elegir productos</Link></Button>
+        </div>
+      </>
+    );
+  }
+
+  async function submit(event: React.FormEvent) {
+    event.preventDefault();
+    setBusy(true);
+    setMessage("Estamos abriendo el pago seguro con Stripe…");
+    try {
+      const result = await start({ data: { lines: items } });
+      if (result.ok) {
+        window.location.href = result.url;
+      } else {
+        setMessage(result.reason);
+      }
+    } catch {
+      setMessage("No se ha podido abrir el pago con Stripe. No se ha realizado ningún cobro.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <>
+      <PageHeader title="Finalizar compra" />
+      <form onSubmit={submit} className="mx-auto grid max-w-7xl gap-8 px-4 lg:grid-cols-[1fr_380px]">
+        <div>
+          <h2 className="mb-5 text-2xl font-semibold">Tus datos y entrega</h2>
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <p className="text-sm leading-relaxed text-muted-foreground">En la página segura de Stripe introducirás tu nombre, correo electrónico, teléfono y dirección completa de entrega. El envío es gratuito y está disponible para los países y regiones admitidos por Stripe.</p>
+          </div>
+          <section className="mt-8 border-t border-border pt-6">
+            <h2 className="flex items-center gap-2 text-2xl font-semibold"><LockKeyhole className="h-5 w-5 text-primary" /> Pago seguro</h2>
+            <p className="mt-3 text-sm text-muted-foreground" role="status">{message}</p>
+            <p className="mt-2 text-xs text-muted-foreground">El importe se cobra en euros. Revisa los datos y el total antes de confirmar el pago en Stripe.</p>
+          </section>
+        </div>
+        <aside className="h-fit space-y-5 rounded-lg border border-border bg-card p-5">
+          <h2 className="text-2xl font-semibold">Tu pedido</h2>
+          <ul className="space-y-3">
+            {resolved.map((item) => (
+              <li key={item.key} className="flex gap-3">
+                <img src={item.image} alt={item.product.name} className="h-16 w-14 rounded-md object-cover" />
+                <div className="text-sm">
+                  <p className="font-medium">{item.product.name}</p>
+                  <p className="text-muted-foreground">{item.color} · {item.size} · {item.quantity} ud.</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <TotalsBlock />
+          <Button type="submit" disabled={busy} className="h-12 w-full rounded-full">
+            <LockKeyhole /> {busy ? "Abriendo Stripe…" : "Pagar con Stripe"}
+          </Button>
+          <Link to="/carrito" className="block text-center text-sm text-primary">Volver a la cesta</Link>
+        </aside>
+      </form>
+    </>
+  );
 }

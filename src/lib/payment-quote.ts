@@ -26,17 +26,17 @@ export function centsOf(value: number) {
   return Math.round(value * 100);
 }
 
-// Only test-mode keys may open a payment page. A live key must never reach
-// Checkout while sales are not approved, so the kind is decided from the
-// prefix instead of trusting any client-side flag.
+// The credential kind is decided from its prefix instead of trusting a
+// client-side flag. Test keys are used before approval; live keys require the
+// owner's explicit sales activation.
 export function paymentModeFor(key: string): PaymentMode {
   if (key.startsWith("sk_test_") || key.startsWith("rk_test_")) return "test";
   if (key.startsWith("sk_live_") || key.startsWith("rk_live_")) return "live";
   return "none";
 }
 
-export function mayOpenCheckout(mode: PaymentMode) {
-  return mode === "test";
+export function mayOpenCheckout(mode: PaymentMode, salesEnabled = false) {
+  return salesEnabled ? mode === "live" : mode === "test";
 }
 
 const REFERENCE_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";

@@ -7,7 +7,7 @@ const QUESTIONS = [
   ["¿Cómo funciona el paraguas con cortina?", "Tiene una cubierta de paraguas con una cortina transparente sujeta al borde que llega casi hasta los pies. Entras por la cremallera frontal y quedas protegido de la lluvia y el viento por todos los lados."],
   ["¿Se ve el camino desde dentro de la cortina?", "Sí. La cortina es transparente para que puedas ver el camino con seguridad."],
   ["¿Cómo elijo la talla?", "En la página de cada producto encontrarás la pestaña Medidas y la Guía de tallas. Cuando el proveedor aún no ha confirmado alguna medida, mostramos «Medidas en actualización». En ese caso, escríbenos por WhatsApp."],
-  ["¿Qué métodos de pago aceptáis?", "Estamos evaluando el pago en euros. Las compras aún no están habilitadas."],
+  ["¿Qué métodos de pago aceptáis?", "Puedes pagar en euros mediante Stripe. Los métodos disponibles se muestran antes de confirmar el pago."],
   ["¿Hay envío gratuito?", SHIPPING_TERMS],
   ["¿Dónde entregáis y cuánto tarda?", SHIPPING_SUMMARY],
   ["¿Se cobran impuestos adicionales?", TAX_SUMMARY],

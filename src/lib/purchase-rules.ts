@@ -10,6 +10,6 @@ export function validatePurchase(lines: PurchaseLine[]) {
   if (!product || !color || !size || !Number.isSafeInteger(line.quantity) || line.quantity<1 || line.quantity > Math.min(color.stock,size.stock ?? color.stock)) return {ok:false as const,reason:"Comprueba los productos, las variantes y las cantidades."};
   if (sizePrice(product,size)===null) return {ok:false as const,reason:"Los precios en euros están pendientes de confirmación."};
  }
- if (!STORE.salesEnabled || !STORE.paymentProvider || !STORE.shippingCountries.length) return {ok:false as const,reason:"Las compras aún no están disponibles. Estamos confirmando el pago y la entrega en Europa."};
+ if (!STORE.salesEnabled || !STORE.paymentProvider || (!STORE.shippingWorldwide && !STORE.shippingCountries.length)) return {ok:false as const,reason:"Las compras aún no están disponibles. Estamos confirmando el pago y la entrega en Europa."};
  return {ok:true as const,currency:"EUR" as const};
 }
