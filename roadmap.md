@@ -21,4 +21,5 @@
 - [x] Stripe test-mode payment flow: server-side quote, test-key-only guard, webhook endpoint; the test button opened Stripe's payment page with the new key (no payment completed).
 - [x] Replace the managed Stripe credential through the Stripe integration's secure form, not the generic secrets form; owner submitted a new credential and the integration validated it. Payment testing remains pending.
 - [x] Create the 32 product/variant prices in the owner's live Stripe catalog and map their Price IDs into checkout; owner explicitly chose this on 2026-12-04.
+- [ ] Resolve the saved Stripe credential's live-mode mismatch; owner confirmed the key was already submitted through the secure form.
 - [ ] Enable owner-approved live sales, collect international delivery addresses in Stripe and verify payment status before showing confirmation.
