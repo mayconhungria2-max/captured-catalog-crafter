@@ -20,5 +20,5 @@
 - [ ] Stripe checkout and webhook: connected account retained; implementation/testing waits on paid shipping rate and manually supplied legal details before sales are enabled.
 - [x] Stripe test-mode payment flow: server-side quote, test-key-only guard, webhook endpoint; the test button opened Stripe's payment page with the new key (no payment completed).
 - [x] Replace the managed Stripe credential through the Stripe integration's secure form, not the generic secrets form; owner submitted a new credential and the integration validated it. Payment testing remains pending.
-- [ ] Create the 32 product/variant prices in the owner's live Stripe catalog and map their Price IDs into checkout; owner explicitly chose this on 2026-12-04.
+- [x] Create the 32 product/variant prices in the owner's live Stripe catalog and map their Price IDs into checkout; owner explicitly chose this on 2026-12-04.
 - [ ] Enable owner-approved live sales, collect international delivery addresses in Stripe and verify payment status before showing confirmation.

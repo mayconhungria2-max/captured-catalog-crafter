@@ -21,7 +21,11 @@ export const Route = createFileRoute("/finalizar-compra")({
     return out;
   },
   head: () => ({
-    meta: pageMeta("Finalizar compra", "Revisa tu pedido y paga de forma segura en euros con Stripe.", { noindex: true }),
+    meta: pageMeta(
+      "Finalizar compra",
+      "Revisa tu pedido y paga de forma segura en euros con Stripe.",
+      { noindex: true },
+    ),
   }),
   component: CheckoutPage,
 });
@@ -31,7 +35,9 @@ function CheckoutPage() {
   const start = useServerFn(startCheckout);
   const verify = useServerFn(verifyCheckout);
   const search = Route.useSearch();
-  const [message, setMessage] = useState("Serás redirigido a Stripe para introducir tus datos y pagar en euros.");
+  const [message, setMessage] = useState(
+    "Serás redirigido a Stripe para introducir tus datos y pagar en euros.",
+  );
   const [busy, setBusy] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
@@ -39,12 +45,16 @@ function CheckoutPage() {
 
   useEffect(() => {
     if (search.pago === "cancelada") {
-      setMessage("Has cancelado el pago. No se ha realizado ningún cobro; tu cesta sigue guardada.");
+      setMessage(
+        "Has cancelado el pago. No se ha realizado ningún cobro; tu cesta sigue guardada.",
+      );
       return;
     }
     if (search.pago !== "completado") return;
     if (!search.session_id) {
-      setVerificationError("Falta el identificador del pago. Consulta tu pedido antes de intentar pagar de nuevo.");
+      setVerificationError(
+        "Falta el identificador del pago. Consulta tu pedido antes de intentar pagar de nuevo.",
+      );
       return;
     }
 
@@ -64,7 +74,10 @@ function CheckoutPage() {
         }
       })
       .catch(() => {
-        if (active) setVerificationError("No se ha podido comprobar el pago. Consulta tu pedido antes de intentar pagar de nuevo.");
+        if (active)
+          setVerificationError(
+            "No se ha podido comprobar el pago. Consulta tu pedido antes de intentar pagar de nuevo.",
+          );
       })
       .finally(() => {
         if (active) setVerifying(false);
@@ -81,9 +94,19 @@ function CheckoutPage() {
         <section className="mx-auto max-w-xl rounded-2xl border border-border bg-card px-6 py-10 text-center">
           <CheckCircle2 className="mx-auto h-12 w-12 text-primary" />
           <h2 className="mt-4 text-2xl font-semibold">Gracias por tu compra</h2>
-          <p className="mt-3 text-muted-foreground">Stripe ha confirmado tu pago{confirmation.totalCents === null ? "" : ` de ${formatEUR(confirmation.totalCents / 100)}`}.</p>
-          <p className="mt-2 text-sm text-muted-foreground">Referencia del pedido: <strong>{confirmation.reference}</strong></p>
-          <Button asChild className="mt-6 rounded-full"><Link to="/seguimiento-pedido">Consultar mi pedido</Link></Button>
+          <p className="mt-3 text-muted-foreground">
+            Stripe ha confirmado tu pago
+            {confirmation.totalCents === null
+              ? ""
+              : ` de ${formatEUR(confirmation.totalCents / 100)}`}
+            .
+          </p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Referencia del pedido: <strong>{confirmation.reference}</strong>
+          </p>
+          <Button asChild className="mt-6 rounded-full">
+            <Link to="/seguimiento-pedido">Consultar mi pedido</Link>
+          </Button>
         </section>
       </>
     );
@@ -94,8 +117,14 @@ function CheckoutPage() {
       <>
         <PageHeader title="Comprobar el pago" />
         <div className="mx-auto max-w-xl px-4 text-center">
-          <p role="status">{verifying ? "Estamos comprobando el pago directamente con Stripe…" : verificationError}</p>
-          {!verifying && <Button asChild variant="outline" className="mt-6 rounded-full"><Link to="/seguimiento-pedido">Consultar mi pedido</Link></Button>}
+          <p role="status">
+            {verifying ? "Estamos comprobando el pago directamente con Stripe…" : verificationError}
+          </p>
+          {!verifying && (
+            <Button asChild variant="outline" className="mt-6 rounded-full">
+              <Link to="/seguimiento-pedido">Consultar mi pedido</Link>
+            </Button>
+          )}
         </div>
       </>
     );
@@ -107,7 +136,9 @@ function CheckoutPage() {
         <PageHeader title="Finalizar compra" />
         <div className="mx-auto max-w-md px-4 text-center">
           <p>Tu cesta está vacía.</p>
-          <Button asChild className="mt-6 rounded-full"><Link to="/categorias">Elegir productos</Link></Button>
+          <Button asChild className="mt-6 rounded-full">
+            <Link to="/categorias">Elegir productos</Link>
+          </Button>
         </div>
       </>
     );
@@ -134,16 +165,30 @@ function CheckoutPage() {
   return (
     <>
       <PageHeader title="Finalizar compra" />
-      <form onSubmit={submit} className="mx-auto grid max-w-7xl gap-8 px-4 lg:grid-cols-[1fr_380px]">
+      <form
+        onSubmit={submit}
+        className="mx-auto grid max-w-7xl gap-8 px-4 lg:grid-cols-[1fr_380px]"
+      >
         <div>
           <h2 className="mb-5 text-2xl font-semibold">Tus datos y entrega</h2>
           <div className="rounded-2xl border border-border bg-card p-5">
-            <p className="text-sm leading-relaxed text-muted-foreground">En la página segura de Stripe introducirás tu nombre, correo electrónico, teléfono y dirección completa de entrega. El envío es gratuito y está disponible para los países y regiones admitidos por Stripe.</p>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              En la página segura de Stripe introducirás tu nombre, correo electrónico, teléfono y
+              dirección completa de entrega. El envío es gratuito y está disponible para los países
+              y regiones admitidos por Stripe.
+            </p>
           </div>
           <section className="mt-8 border-t border-border pt-6">
-            <h2 className="flex items-center gap-2 text-2xl font-semibold"><LockKeyhole className="h-5 w-5 text-primary" /> Pago seguro</h2>
-            <p className="mt-3 text-sm text-muted-foreground" role="status">{message}</p>
-            <p className="mt-2 text-xs text-muted-foreground">El importe se cobra en euros. Revisa los datos y el total antes de confirmar el pago en Stripe.</p>
+            <h2 className="flex items-center gap-2 text-2xl font-semibold">
+              <LockKeyhole className="h-5 w-5 text-primary" /> Pago seguro
+            </h2>
+            <p className="mt-3 text-sm text-muted-foreground" role="status">
+              {message}
+            </p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              El importe se cobra en euros. Revisa los datos y el total antes de confirmar el pago
+              en Stripe.
+            </p>
           </section>
         </div>
         <aside className="h-fit space-y-5 rounded-lg border border-border bg-card p-5">
@@ -151,10 +196,16 @@ function CheckoutPage() {
           <ul className="space-y-3">
             {resolved.map((item) => (
               <li key={item.key} className="flex gap-3">
-                <img src={item.image} alt={item.product.name} className="h-16 w-14 rounded-md object-cover" />
+                <img
+                  src={item.image}
+                  alt={item.product.name}
+                  className="h-16 w-14 rounded-md object-cover"
+                />
                 <div className="text-sm">
                   <p className="font-medium">{item.product.name}</p>
-                  <p className="text-muted-foreground">{item.color} · {item.size} · {item.quantity} ud.</p>
+                  <p className="text-muted-foreground">
+                    {item.color} · {item.size} · {item.quantity} ud.
+                  </p>
                 </div>
               </li>
             ))}
@@ -163,7 +214,9 @@ function CheckoutPage() {
           <Button type="submit" disabled={busy} className="h-12 w-full rounded-full">
             <LockKeyhole /> {busy ? "Abriendo Stripe…" : "Pagar con Stripe"}
           </Button>
-          <Link to="/carrito" className="block text-center text-sm text-primary">Volver a la cesta</Link>
+          <Link to="/carrito" className="block text-center text-sm text-primary">
+            Volver a la cesta
+          </Link>
         </aside>
       </form>
     </>

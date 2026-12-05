@@ -2,6 +2,7 @@
 // server; the browser never decides what a line costs.
 import { getProduct, sizePrice } from "./catalog";
 import { STORE } from "./store-config";
+import { stripePriceFor } from "./stripe-prices";
 
 export type QuoteLine = { slug: string; color: string; size: string; quantity: number };
 export type QuoteItem = {
@@ -10,6 +11,7 @@ export type QuoteItem = {
   variant: string;
   unitCents: number;
   quantity: number;
+  priceId?: string;
   image?: string;
 };
 export type Quote = {
@@ -70,12 +72,17 @@ export function quoteCheckout(lines: QuoteLine[]): Quote | QuoteRejection {
       return { ok: false, reason: "Comprueba los productos y las variantes." };
     }
     const unit = sizePrice(product, size);
-    if (unit === null) return { ok: false, reason: "Los precios en euros están pendientes de confirmación." };
+    if (unit === null)
+      return { ok: false, reason: "Los precios en euros están pendientes de confirmación." };
     const stock = Math.min(color.stock, size.stock ?? color.stock);
     if (line.quantity > stock) {
       return { ok: false, reason: `Solo hay ${stock} unidades de ${product.name}.` };
     }
     const unitCents = centsOf(unit);
+    const stripePrice = stripePriceFor(product.slug, line.color, line.size);
+    if (STORE.salesEnabled && stripePrice?.unitCents !== unitCents) {
+      return { ok: false, reason: "El precio de esta variante no está disponible para el pago." };
+    }
     totalCents += unitCents * line.quantity;
     items.push({
       slug: product.slug,
@@ -83,6 +90,7 @@ export function quoteCheckout(lines: QuoteLine[]): Quote | QuoteRejection {
       variant: `${line.color} · ${line.size}`,
       unitCents,
       quantity: line.quantity,
+      ...(stripePrice ? { priceId: stripePrice.priceId } : {}),
       ...(color.image ? { image: color.image } : {}),
     });
   }

@@ -11,7 +11,10 @@ const POLICIES: Record<string, { title: string; paragraphs: string[] }> = {
       "Contacta con Mr Guarda Chuva para consultar tu pedido o solicitar información.",
     ],
   },
-  envio: { title: "Política de envío", paragraphs: [SHIPPING_SUMMARY, SHIPPING_TERMS, TAX_SUMMARY] },
+  envio: {
+    title: "Política de envío",
+    paragraphs: [SHIPPING_SUMMARY, SHIPPING_TERMS, TAX_SUMMARY],
+  },
   privacidad: {
     title: "Política de privacidad",
     paragraphs: [
@@ -36,7 +39,10 @@ export const Route = createFileRoute("/politicas/$slug")({
     return { policy };
   },
   head: ({ loaderData }) => ({
-    meta: pageMeta(loaderData?.policy.title ?? "Políticas", loaderData?.policy.paragraphs[0] ?? "Políticas de la tienda Mr Guarda Chuva."),
+    meta: pageMeta(
+      loaderData?.policy.title ?? "Políticas",
+      loaderData?.policy.paragraphs[0] ?? "Políticas de la tienda Mr Guarda Chuva.",
+    ),
   }),
   component: PolicyPage,
 });
@@ -47,10 +53,19 @@ function PolicyPage() {
     <>
       <PageHeader title={policy.title} />
       <article className="mx-auto max-w-3xl space-y-4 px-4 text-muted-foreground">
-        {policy.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        {policy.paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
         <nav className="flex flex-wrap gap-4 border-t border-border pt-6 text-sm">
           {Object.entries(POLICIES).map(([slug, item]) => (
-            <Link key={slug} to="/politicas/$slug" params={{ slug }} className="text-primary hover:underline">{item.title}</Link>
+            <Link
+              key={slug}
+              to="/politicas/$slug"
+              params={{ slug }}
+              className="text-primary hover:underline"
+            >
+              {item.title}
+            </Link>
           ))}
         </nav>
       </article>

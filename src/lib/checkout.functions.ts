@@ -5,12 +5,16 @@ import { quoteCheckout } from "./payment-quote";
 import { createCheckoutSession, verifyCheckoutSession } from "./stripe.server";
 
 const Input = z.object({
-  lines: z.array(z.object({
-    slug: z.string().max(150),
-    color: z.string().max(100),
-    size: z.string().max(50),
-    quantity: z.number().int().positive(),
-  })).max(100),
+  lines: z
+    .array(
+      z.object({
+        slug: z.string().max(150),
+        color: z.string().max(100),
+        size: z.string().max(50),
+        quantity: z.number().int().positive(),
+      }),
+    )
+    .max(100),
 });
 
 export const checkPurchase = createServerFn({ method: "POST" })
@@ -28,7 +32,14 @@ export const startCheckout = createServerFn({ method: "POST" })
   });
 
 export const verifyCheckout = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => z.object({
-    sessionId: z.string().max(200).regex(/^cs_(test|live)_[A-Za-z0-9_]+$/),
-  }).parse(input))
+  .inputValidator((input: unknown) =>
+    z
+      .object({
+        sessionId: z
+          .string()
+          .max(200)
+          .regex(/^cs_(test|live)_[A-Za-z0-9_]+$/),
+      })
+      .parse(input),
+  )
   .handler(async ({ data }) => verifyCheckoutSession(data.sessionId));

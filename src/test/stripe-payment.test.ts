@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { PRODUCTS } from "@/lib/catalog";
 import { STORE } from "@/lib/store-config";
 import { validatePurchase } from "@/lib/purchase-rules";
+import { STRIPE_PRICES, stripePriceFor } from "@/lib/stripe-prices";
 import {
   centsOf,
   mayOpenCheckout,
@@ -9,7 +11,7 @@ import {
   newOrderReference,
 } from "@/lib/payment-quote";
 
-describe("Stripe payment test-mode guard", () => {
+describe("Stripe payment mode guard", () => {
   it("classifies only test keys as test mode", () => {
     expect(paymentModeFor("sk_test_example")).toBe("test");
     expect(paymentModeFor("rk_test_example")).toBe("test");
@@ -22,10 +24,15 @@ describe("Stripe payment test-mode guard", () => {
     expect(paymentModeFor("")).toBe("none");
     expect(paymentModeFor("garbage")).toBe("none");
   });
-  it("opens a payment page only in test mode", () => {
-    expect(mayOpenCheckout("test")).toBe(true);
-    expect(mayOpenCheckout("live")).toBe(false);
-    expect(mayOpenCheckout("none")).toBe(false);
+  it("allows only test payments before sales approval", () => {
+    expect(mayOpenCheckout("test", false)).toBe(true);
+    expect(mayOpenCheckout("live", false)).toBe(false);
+    expect(mayOpenCheckout("none", false)).toBe(false);
+  });
+  it("allows only live payments after the owner's sales approval", () => {
+    expect(mayOpenCheckout("live", true)).toBe(true);
+    expect(mayOpenCheckout("test", true)).toBe(false);
+    expect(mayOpenCheckout("none", true)).toBe(false);
   });
 });
 
@@ -53,11 +60,13 @@ describe("Checkout quoting from approved catalog prices", () => {
     expect(quote.totalCents).toBe(1492);
   });
   it("rejects an unknown product or variant instead of charging a guess", () => {
-    expect(quoteCheckout([{ slug: "no-existe", color: "Rosa", size: "Única", quantity: 1 }])).toEqual({
+    expect(
+      quoteCheckout([{ slug: "no-existe", color: "Rosa", size: "Única", quantity: 1 }]),
+    ).toEqual({
       ok: false,
       reason: "Comprueba los productos y las variantes.",
     });
-    expect(quoteCheckout([curtain.slug ? { ...curtain, color: "Verde neón" } : curtain])).toEqual({
+    expect(quoteCheckout([{ ...curtain, color: "Verde neón" }])).toEqual({
       ok: false,
       reason: "Comprueba los productos y las variantes.",
     });
@@ -87,16 +96,42 @@ describe("Checkout quoting from approved catalog prices", () => {
   });
 });
 
-describe("Sales stay blocked while only a test payment is wired", () => {
-  it("still refuses a real purchase for every product", () => {
+describe("Live Stripe catalog mapping", () => {
+  it("contains exactly the 32 approved product/variant prices", () => {
+    expect(Object.keys(STRIPE_PRICES)).toHaveLength(32);
+  });
+  it("maps every catalog variant to its live Price ID and approved amount", () => {
+    for (const product of PRODUCTS) {
+      for (const color of product.colors) {
+        for (const size of product.sizes) {
+          const price = stripePriceFor(product.slug, color.name, size.label);
+          expect(price, `${product.slug} · ${color.name} · ${size.label}`).toBeDefined();
+          expect(price?.priceId).toMatch(/^price_[A-Za-z0-9]+$/);
+          expect(price?.unitCents).toBe(
+            centsOf(product.price === null ? Number.NaN : product.price + (size.priceDelta ?? 0)),
+          );
+        }
+      }
+    }
+  });
+  it("uses the live Price ID for the curtain variant", () => {
+    const quote = quoteCheckout([
+      { slug: "guarda-chuva-cortina-princesa-rosa", color: "Rosa", size: "Única", quantity: 1 },
+    ]);
+    if (!quote.ok) throw new Error(quote.reason);
+    expect(quote.items[0]?.priceId).toBe("price_1UinQGCsnG6dr5yOvhvYpXgY");
+  });
+});
+
+describe("Owner-approved live sales", () => {
+  it("accepts a valid EUR purchase with worldwide free delivery configured", () => {
     const lines = [
       { slug: "guarda-chuva-cortina-princesa-rosa", color: "Rosa", size: "Única", quantity: 1 },
     ];
-    expect(validatePurchase(lines)).toEqual({
-      ok: false,
-      reason: "Las compras aún no están disponibles. Estamos confirmando el pago y la entrega en Europa.",
-    });
-    expect(STORE.salesEnabled).toBe(false);
-    expect(STORE.paymentProvider).toBeNull();
+    expect(validatePurchase(lines)).toEqual({ ok: true, currency: "EUR" });
+    expect(STORE.salesEnabled).toBe(true);
+    expect(STORE.paymentProvider).toBe("stripe");
+    expect(STORE.shippingWorldwide).toBe(true);
+    expect(STORE.shippingFee).toBe(0);
   });
 });

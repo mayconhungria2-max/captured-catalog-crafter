@@ -31,4 +31,4 @@ Configure primeiro as variáveis e segredos descritos em [docs/cloudflare-deploy
 
 Todas as 48 mídias originais estão em `public/images`, além dos dois favicons existentes. Os antigos ponteiros em `src/assets` permanecem como registro de origem, mas não são importados pela loja.
 
-As compras permanecem bloqueadas conforme a configuração comercial existente. Esta preparação não conecta Stripe, não ativa vendas e não migra o banco ou o serviço de recomendações.
+As vendas estão ativadas com Stripe em EUR, com frete grátis e endereço internacional de entrega. Os 32 preços das variações usam identificadores do catálogo Stripe. Banco e serviço de recomendações não foram migrados pela preparação da hospedagem.

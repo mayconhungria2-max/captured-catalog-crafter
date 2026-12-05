@@ -25,8 +25,9 @@ Em Workers & Pages → Worker → Settings → Variables and Secrets, configure:
 - `SUPABASE_URL`: mesmo endpoint público do backend usado no navegador; não use um endpoint interno exclusivo da hospedagem anterior.
 - `SUPABASE_PUBLISHABLE_KEY`: mesma chave publicável.
 - `LOVABLE_API_KEY`: segredo privado para o serviço de recomendações já existente; crie/obtenha uma chave autorizada para a sua conta e configure somente no Worker. Sem ela, a loja e a cesta funcionam, mas as recomendações retornam a indisponibilidade já prevista.
+- `STRIPE_SECRET_KEY`: chave real autorizada pelo proprietário para o checkout em EUR; obrigatória para abrir pagamentos e confirmar o resultado. Configure somente como segredo do Worker, nunca no GitHub, no código ou em variável `VITE_`.
 
-Alternativamente, após existir o Worker: `bunx wrangler secret put LOVABLE_API_KEY`. Nunca passe o valor na linha de comando nem o adicione ao Git. As configurações públicas de execução também podem ser inseridas por `wrangler secret put SUPABASE_URL` e `wrangler secret put SUPABASE_PUBLISHABLE_KEY`.
+Alternativamente, após existir o Worker: `bunx wrangler secret put LOVABLE_API_KEY` e `bunx wrangler secret put STRIPE_SECRET_KEY`. Nunca passe o valor na linha de comando nem o adicione ao Git. As configurações públicas de execução também podem ser inseridas por `wrangler secret put SUPABASE_URL` e `wrangler secret put SUPABASE_PUBLISHABLE_KEY`.
 
 Não é necessária uma chave administrativa de banco para os fluxos atuais. Não tente obter a chave administrativa ou senha da instância gerenciada. Banco e autenticação existentes não foram alterados ou apagados; hospedar fora do Lovable não migra esses serviços automaticamente. Se futuramente houver OAuth, configure o domínio Cloudflare como URL de site/redirecionamento permitido no provedor antes de usar login nesse domínio.
 
@@ -70,6 +71,6 @@ bun run deploy
 
 - Fotos e vídeo não dependem mais da hospedagem ou proxy de assets do Lovable. Nenhuma imagem original foi substituída.
 - Fontes Google, WhatsApp, Instagram, backend e Lovable AI continuam como serviços externos intencionalmente preservados. A hospedagem do site é independente; esta tarefa não remove esses serviços.
-- Checkout continua bloqueado aguardando logística, dados legais e configuração Stripe. Não há pagamentos ativos ou pedidos confirmados a preservar/testar; não confundir publicação com ativação comercial.
+- Checkout em EUR está ativado com Stripe, frete grátis e endereço internacional de entrega. O Worker precisa de `STRIPE_SECRET_KEY`; sem esse segredo, catálogo e cesta continuam funcionando, mas o pagamento falha em modo fechado sem cobrança.
 - A sincronização remota do GitHub e a publicação na sua conta só podem ser confirmadas após conexão/execução do workflow. Preparar arquivos e commits não confirma um deploy remoto.
 - Não exponha `.env` via `public`, não crie segredos com prefixo `VITE_` e não inclua tokens em logs. O arquivo `.gitignore` é gerenciado pela plataforma; antes de adicionar arquivos privados fora do Lovable, confira a política de ignore no repositório local.

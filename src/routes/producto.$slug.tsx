@@ -30,10 +30,12 @@ export const Route = createFileRoute("/producto/$slug")({
         { property: "og:description", content: desc },
         { property: "og:type", content: "product" },
         { name: "twitter:card", content: "summary_large_image" },
-        ...(p.images[0]?.startsWith("https://") ? [
-          { property: "og:image", content: p.images[0] },
-          { name: "twitter:image", content: p.images[0] },
-        ] : []),
+        ...(p.images[0]?.startsWith("https://")
+          ? [
+              { property: "og:image", content: p.images[0] },
+              { name: "twitter:image", content: p.images[0] },
+            ]
+          : []),
       ],
       scripts: [
         {
@@ -45,7 +47,9 @@ export const Route = createFileRoute("/producto/$slug")({
             description: p.description,
             brand: { "@type": "Brand", name: "Mr Guarda Chuva" },
             sku: p.colors[0]?.sku,
-            ...(p.price === null ? {} : {offers: {"@type":"Offer",priceCurrency:"EUR",price:p.price.toFixed(2)}}),
+            ...(p.price === null
+              ? {}
+              : { offers: { "@type": "Offer", priceCurrency: "EUR", price: p.price.toFixed(2) } }),
           }),
         },
       ],
@@ -58,7 +62,8 @@ function ProductPage() {
   const { product } = Route.useLoaderData();
   const navigate = useNavigate();
   const { addItem, isFavorite, toggleFavorite } = useShop();
-  const firstInStock = product.colors.find((c) => c.stock > 0) ?? product.colors[0] ?? {name:"",stock:0,swatch:"transparent"};
+  const firstInStock = product.colors.find((c) => c.stock > 0) ??
+    product.colors[0] ?? { name: "", stock: 0, swatch: "transparent" };
   const [colorName, setColorName] = useState(firstInStock.name);
   const [sizeLabel, setSizeLabel] = useState(product.sizes[0]?.label ?? "Única");
   const [qty, setQty] = useState(1);
@@ -103,17 +108,31 @@ function ProductPage() {
 
   function onMove(e: MouseEvent<HTMLDivElement>) {
     const r = e.currentTarget.getBoundingClientRect();
-    setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
+    setZoom({
+      x: ((e.clientX - r.left) / r.width) * 100,
+      y: ((e.clientY - r.top) / r.height) * 100,
+    });
   }
 
   return (
     <div className="mx-auto max-w-7xl px-4 pt-4 md:pt-8">
-      <nav aria-label="Estás en" className="mb-4 flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
-        <Link to="/" className="hover:text-primary">Inicio</Link>
+      <nav
+        aria-label="Estás en"
+        className="mb-4 flex flex-wrap items-center gap-1 text-xs text-muted-foreground"
+      >
+        <Link to="/" className="hover:text-primary">
+          Inicio
+        </Link>
         <ChevronRight className="h-3 w-3" />
         {mainCategory ? (
           <>
-            <Link to="/categoria/$slug" params={{ slug: mainCategory.urlSlug }} className="hover:text-primary">{mainCategory.short}</Link>
+            <Link
+              to="/categoria/$slug"
+              params={{ slug: mainCategory.urlSlug }}
+              className="hover:text-primary"
+            >
+              {mainCategory.short}
+            </Link>
             <ChevronRight className="h-3 w-3" />
           </>
         ) : null}
@@ -132,21 +151,31 @@ function ProductPage() {
               src={currentImage}
               alt={`${product.name} — ${color.name}`}
               className="aspect-[4/5] w-full object-cover transition-transform duration-200"
-              style={zoom ? { transform: "scale(1.8)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined}
+              style={
+                zoom
+                  ? { transform: "scale(1.8)", transformOrigin: `${zoom.x}% ${zoom.y}%` }
+                  : undefined
+              }
             />
             {!showsColorPhoto ? (
-              <span className="absolute bottom-3 left-3 rounded-full bg-background/90 px-3 py-1 text-xs">Foto da cor {color.name} em breve</span>
+              <span className="absolute bottom-3 left-3 rounded-full bg-background/90 px-3 py-1 text-xs">
+                Foto da cor {color.name} em breve
+              </span>
             ) : null}
           </div>
           {gallery.length > 1 ? (
             <div className="mt-3 flex gap-3">
               {gallery.map((img, i) => (
-                <Button variant="unstyled"
+                <Button
+                  variant="unstyled"
                   key={img}
                   type="button"
                   onClick={() => setImageIndex(i)}
                   aria-label={`Ver foto ${i + 1}`}
-                  className={cn("h-20 w-16 overflow-hidden rounded-xl border-2", i === imageIndex ? "border-primary" : "border-transparent")}
+                  className={cn(
+                    "h-20 w-16 overflow-hidden rounded-xl border-2",
+                    i === imageIndex ? "border-primary" : "border-transparent",
+                  )}
                 >
                   <img src={img} alt="" className="h-full w-full object-cover" />
                 </Button>
@@ -158,23 +187,39 @@ function ProductPage() {
         <div>
           <div className="flex flex-wrap gap-2">
             {product.features.map((f) => (
-              <span key={f} className="rounded-full bg-secondary px-3 py-1 text-xs text-secondary-foreground">{FEATURE_LABELS[f]}</span>
+              <span
+                key={f}
+                className="rounded-full bg-secondary px-3 py-1 text-xs text-secondary-foreground"
+              >
+                {FEATURE_LABELS[f]}
+              </span>
             ))}
           </div>
-          <h1 className="mt-3 text-4xl font-semibold leading-tight text-wine md:text-5xl">{product.name}</h1>
+          <h1 className="mt-3 text-4xl font-semibold leading-tight text-wine md:text-5xl">
+            {product.name}
+          </h1>
           <p className="mt-2 text-muted-foreground">{product.tagline}</p>
 
           <div className="mt-5">
-            {product.compareAtPrice ? <p className="text-sm text-muted-foreground line-through">{formatEUR(product.compareAtPrice + (size?.priceDelta ?? 0))}</p> : null}
+            {product.compareAtPrice ? (
+              <p className="text-sm text-muted-foreground line-through">
+                {formatEUR(product.compareAtPrice + (size?.priceDelta ?? 0))}
+              </p>
+            ) : null}
             <p className="text-3xl font-semibold text-wine">{formatEUR(price)}</p>
-            <p className="text-sm text-muted-foreground">{installmentText(price, STORE.installmentsMax)}</p>
+            <p className="text-sm text-muted-foreground">
+              {installmentText(price, STORE.installmentsMax)}
+            </p>
           </div>
 
           <div className="mt-6">
-            <p className="mb-2 text-sm"><span className="font-semibold">Color:</span> {color.name}</p>
+            <p className="mb-2 text-sm">
+              <span className="font-semibold">Color:</span> {color.name}
+            </p>
             <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Color">
               {product.colors.map((c) => (
-                <Button variant="unstyled"
+                <Button
+                  variant="unstyled"
                   key={c.name}
                   type="button"
                   role="radio"
@@ -188,8 +233,13 @@ function ProductPage() {
                     c.stock <= 0 && "opacity-50",
                   )}
                 >
-                  <span className="block h-full w-full rounded-full" style={{ backgroundColor: c.swatch }} />
-                  {c.stock <= 0 ? <span className="absolute left-1/2 top-1/2 h-0.5 w-10 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-foreground/60" /> : null}
+                  <span
+                    className="block h-full w-full rounded-full"
+                    style={{ backgroundColor: c.swatch }}
+                  />
+                  {c.stock <= 0 ? (
+                    <span className="absolute left-1/2 top-1/2 h-0.5 w-10 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-foreground/60" />
+                  ) : null}
                 </Button>
               ))}
             </div>
@@ -197,14 +247,23 @@ function ProductPage() {
 
           <div className="mt-6">
             <div className="mb-2 flex items-center justify-between">
-              <p className="text-sm"><span className="font-semibold">Talla:</span> {sizeLabel}</p>
-              <Button variant="unstyled" type="button" onClick={() => setTab("medidas")} className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
-                <Ruler className="h-4 w-4" />Guía de tallas
+              <p className="text-sm">
+                <span className="font-semibold">Talla:</span> {sizeLabel}
+              </p>
+              <Button
+                variant="unstyled"
+                type="button"
+                onClick={() => setTab("medidas")}
+                className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+              >
+                <Ruler className="h-4 w-4" />
+                Guía de tallas
               </Button>
             </div>
             <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Talla">
               {product.sizes.map((s) => (
-                <Button variant="unstyled"
+                <Button
+                  variant="unstyled"
                   key={s.label}
                   type="button"
                   role="radio"
@@ -212,7 +271,9 @@ function ProductPage() {
                   onClick={() => setSizeLabel(s.label)}
                   className={cn(
                     "min-w-14 rounded-full border px-4 py-2 text-sm font-medium transition",
-                    s.label === sizeLabel ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-primary",
+                    s.label === sizeLabel
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-card hover:border-primary",
                   )}
                 >
                   {s.label}
@@ -229,23 +290,46 @@ function ProductPage() {
             ) : (
               <span className="text-success">En stock</span>
             )}
-            {color.sku ? <span className="ml-3 text-xs text-muted-foreground">Código: {color.sku}</span> : null}
+            {color.sku ? (
+              <span className="ml-3 text-xs text-muted-foreground">Código: {color.sku}</span>
+            ) : null}
           </p>
 
           <div className="mt-5 flex items-center gap-3">
             <div className="flex h-12 items-center rounded-full border border-border">
-              <Button variant="unstyled" type="button" aria-label="Reducir" className="flex h-12 w-11 items-center justify-center" onClick={() => setQty((q) => Math.max(1, q - 1))}><Minus className="h-4 w-4" /></Button>
-              <span className="w-6 text-center font-semibold" aria-live="polite">{qty}</span>
-              <Button variant="unstyled" type="button" aria-label="Aumentar" className="flex h-12 w-11 items-center justify-center" onClick={() => setQty((q) => Math.min(Math.max(1, stock), q + 1))}><Plus className="h-4 w-4" /></Button>
+              <Button
+                variant="unstyled"
+                type="button"
+                aria-label="Reducir"
+                className="flex h-12 w-11 items-center justify-center"
+                onClick={() => setQty((q) => Math.max(1, q - 1))}
+              >
+                <Minus className="h-4 w-4" />
+              </Button>
+              <span className="w-6 text-center font-semibold" aria-live="polite">
+                {qty}
+              </span>
+              <Button
+                variant="unstyled"
+                type="button"
+                aria-label="Aumentar"
+                className="flex h-12 w-11 items-center justify-center"
+                onClick={() => setQty((q) => Math.min(Math.max(1, stock), q + 1))}
+              >
+                <Plus className="h-4 w-4" />
+              </Button>
             </div>
-            <Button variant="unstyled"
+            <Button
+              variant="unstyled"
               type="button"
               disabled={stock <= 0}
               onClick={() => add(false)}
               className="h-12 flex-1 rounded-full border-2 border-primary font-semibold text-primary transition hover:bg-primary/5 disabled:opacity-50"
-            >Añadir a la cesta
+            >
+              Añadir a la cesta
             </Button>
-            <Button variant="unstyled"
+            <Button
+              variant="unstyled"
               type="button"
               onClick={() => {
                 toggleFavorite(product.slug);
@@ -263,28 +347,42 @@ function ProductPage() {
             disabled={stock <= 0}
             onClick={() => add(true)}
             className="mt-3 h-12 w-full rounded-full bg-primary font-semibold text-primary-foreground shadow-soft transition hover:bg-primary/90 disabled:opacity-50"
-          >Revisar pedido
+          >
+            Revisar pedido
           </Button>
 
           <ul className="mt-6 space-y-2 rounded-2xl bg-secondary/60 p-4 text-sm">
-            <li className="flex gap-3"><Truck className="h-5 w-5 shrink-0 text-primary"/> {SHIPPING_SUMMARY}</li>
-            <li className="flex gap-3"><ShieldCheck className="h-5 w-5 shrink-0 text-primary"/> Pago seguro con Stripe en euros.</li>
+            <li className="flex gap-3">
+              <Truck className="h-5 w-5 shrink-0 text-primary" /> {SHIPPING_SUMMARY}
+            </li>
+            <li className="flex gap-3">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-primary" /> Pago seguro con Stripe en
+              euros.
+            </li>
           </ul>
 
           <div className="mt-8">
             <div className="flex gap-6 border-b border-border" role="tablist">
-              {([
-                ["descricao", "Descripción"],
-                ["medidas", "Medidas"],
-                ["envio", "Envíos y cambios"],
-              ] as const).map(([k, label]) => (
-                <Button variant="unstyled"
+              {(
+                [
+                  ["descricao", "Descripción"],
+                  ["medidas", "Medidas"],
+                  ["envio", "Envíos y cambios"],
+                ] as const
+              ).map(([k, label]) => (
+                <Button
+                  variant="unstyled"
                   key={k}
                   type="button"
                   role="tab"
                   aria-selected={tab === k}
                   onClick={() => setTab(k)}
-                  className={cn("-mb-px border-b-2 pb-2 text-sm font-medium", tab === k ? "border-primary text-primary" : "border-transparent text-muted-foreground")}
+                  className={cn(
+                    "-mb-px border-b-2 pb-2 text-sm font-medium",
+                    tab === k
+                      ? "border-primary text-primary"
+                      : "border-transparent text-muted-foreground",
+                  )}
                 >
                   {label}
                 </Button>
@@ -296,7 +394,10 @@ function ProductPage() {
                   <p>{product.description}</p>
                   <ul className="grid grid-cols-2 gap-2">
                     {product.highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />{h}</li>
+                      <li key={h} className="flex items-start gap-2">
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                        {h}
+                      </li>
                     ))}
                   </ul>
                 </div>
@@ -306,8 +407,17 @@ function ProductPage() {
                 <div className="space-y-2 text-sm text-muted-foreground">
                   <p>{SHIPPING_SUMMARY}</p>
                   <p>{SHIPPING_TERMS}</p>
-                  <p>El plazo para solicitar cambios o devoluciones está pendiente de confirmación para Europa.</p>
-                  <Link to="/politicas/$slug" params={{ slug: "cambios-y-devoluciones" }} className="font-medium text-primary hover:underline">Leer la política de cambios</Link>
+                  <p>
+                    El plazo para solicitar cambios o devoluciones está pendiente de confirmación
+                    para Europa.
+                  </p>
+                  <Link
+                    to="/politicas/$slug"
+                    params={{ slug: "cambios-y-devoluciones" }}
+                    className="font-medium text-primary hover:underline"
+                  >
+                    Leer la política de cambios
+                  </Link>
                 </div>
               )}
             </div>
@@ -318,17 +428,22 @@ function ProductPage() {
       <section className="mt-16 grid gap-6 md:grid-cols-2">
         <div className="rounded-2xl border border-border p-6">
           <h2 className="text-2xl font-semibold text-wine">Opiniones</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Este producto aún no tiene opiniones. ¿Lo has comprado? Cuéntanos qué te ha parecido.</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Este producto aún no tiene opiniones. ¿Lo has comprado? Cuéntanos qué te ha parecido.
+          </p>
         </div>
         <div className="rounded-2xl border border-border p-6">
           <h2 className="text-2xl font-semibold text-wine">Preguntas</h2>
-          <p className="mt-2 text-sm text-muted-foreground">¿Tienes alguna duda sobre este modelo? Te respondemos enseguida.</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            ¿Tienes alguna duda sobre este modelo? Te respondemos enseguida.
+          </p>
           <a
             href={whatsappLink(`¡Hola! Tengo una duda sobre ${product.name} (${color.name}).`)}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 inline-flex h-10 items-center rounded-full bg-whatsapp px-5 text-sm font-semibold text-whatsapp-foreground"
-          >Preguntar por WhatsApp
+          >
+            Preguntar por WhatsApp
           </a>
         </div>
       </section>
@@ -342,8 +457,18 @@ function ProductPage() {
         <DialogContent className="max-w-3xl border-none bg-transparent p-0 shadow-none [&>button]:hidden">
           <DialogTitle className="sr-only">{product.name}</DialogTitle>
           <div className="relative">
-            <img src={currentImage} alt={product.name} className="max-h-[85vh] w-full rounded-2xl object-contain" />
-            <Button variant="unstyled" type="button" aria-label="Cerrar" onClick={() => setLightbox(false)} className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-background">
+            <img
+              src={currentImage}
+              alt={product.name}
+              className="max-h-[85vh] w-full rounded-2xl object-contain"
+            />
+            <Button
+              variant="unstyled"
+              type="button"
+              aria-label="Cerrar"
+              onClick={() => setLightbox(false)}
+              className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-background"
+            >
               <X className="h-5 w-5" />
             </Button>
           </div>
